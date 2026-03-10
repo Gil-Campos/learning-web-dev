@@ -1,0 +1,19 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code / AI
+.claude/
+
+# Research notes
+curriculum-research.md
+research-findings.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/

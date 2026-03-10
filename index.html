@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Dev Mastery — A Curriculum for Android Developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-theme">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+/* ═══════════ RESET & VARIABLES ═══════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font-display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+  --sidebar-w:260px;
+  --transition:0.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg-primary:#0b1121;
+  --bg-secondary:#111827;
+  --bg-card:#1a2332;
+  --bg-card-hover:#1e293b;
+  --bg-sidebar:#0f172a;
+  --bg-code:#0d1117;
+  --text-primary:#f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:#64748b;
+  --accent:#06b6d4;
+  --accent-glow:rgba(6,182,212,0.15);
+  --accent-hover:#22d3ee;
+  --accent-secondary:#f59e0b;
+  --border:#1e293b;
+  --border-accent:rgba(6,182,212,0.3);
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.5);
+  --progress-bg:#1e293b;
+  --check-bg:#1e293b;
+  --success:#10b981;
+  --unit-gradient:linear-gradient(135deg,#1a2332 0%,#111827 100%);
+  --hero-gradient:linear-gradient(160deg,#0b1121 0%,#0f172a 40%,#164e63 100%);
+}
+[data-theme="light"]{
+  --bg-primary:#f8fafc;
+  --bg-secondary:#ffffff;
+  --bg-card:#ffffff;
+  --bg-card-hover:#f1f5f9;
+  --bg-sidebar:#f1f5f9;
+  --bg-code:#f6f8fa;
+  --text-primary:#0f172a;
+  --text-secondary:#475569;
+  --text-muted:#94a3b8;
+  --accent:#0891b2;
+  --accent-glow:rgba(8,145,178,0.1);
+  --accent-hover:#06b6d4;
+  --accent-secondary:#d97706;
+  --border:#e2e8f0;
+  --border-accent:rgba(8,145,178,0.3);
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.12);
+  --progress-bg:#e2e8f0;
+  --check-bg:#f1f5f9;
+  --success:#059669;
+  --unit-gradient:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);
+  --hero-gradient:linear-gradient(160deg,#f8fafc 0%,#ecfeff 40%,#cffafe 100%);
+}
+
+/* ═══════════ BASE ═══════════ */
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  line-height:1.7;
+  transition:background var(--transition),color var(--transition);
+  overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--accent-hover)}
+code{font-family:var(--font-mono);font-size:0.88em;background:var(--bg-code);padding:2px 7px;border-radius:4px;color:var(--accent)}
+pre{margin:1rem 0;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}
+pre code{display:block;padding:1rem;background:var(--bg-code);color:var(--text-primary);font-size:0.85rem;line-height:1.6}
+
+/* ═══════════ LAYOUT ═══════════ */
+.app{display:flex;min-height:100vh}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:var(--bg-sidebar);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  z-index:100;
+  transition:transform var(--transition);
+  overflow-y:auto;
+}
+.sidebar-header{
+  padding:1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.75rem;
+  position:sticky;top:0;
+  background:var(--bg-sidebar);
+  z-index:2;
+}
+.sidebar-logo{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-secondary));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:#fff;
+  flex-shrink:0;
+}
+.sidebar-title{font-family:var(--font-display);font-weight:700;font-size:1rem}
+.sidebar-progress{padding:1rem 1.5rem;border-bottom:1px solid var(--border)}
+.sidebar-progress-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.5rem;display:flex;justify-content:space-between}
+.sidebar-nav{flex:1;padding:0.75rem 0}
+.sidebar-unit{margin-bottom:0.25rem}
+.sidebar-unit-btn{
+  width:100%;padding:0.6rem 1.5rem;
+  background:none;border:none;color:var(--text-secondary);
+  font:500 0.82rem var(--font-body);
+  text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:0.5rem;
+  transition:all var(--transition);
+}
+.sidebar-unit-btn:hover{color:var(--text-primary);background:var(--accent-glow)}
+.sidebar-unit-btn .unit-num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:600;flex-shrink:0;
+  transition:all var(--transition);
+}
+.sidebar-unit-btn.active{color:var(--accent)}
+.sidebar-unit-btn.active .unit-num{background:var(--accent);color:#fff}
+.sidebar-unit-btn.completed .unit-num{background:var(--success);color:#fff}
+.sidebar-modules{padding:0 0 0 3.5rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.sidebar-modules.open{max-height:600px}
+.sidebar-module-link{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.35rem 1rem;
+  font-size:0.78rem;color:var(--text-muted);
+  cursor:pointer;border:none;background:none;width:100%;text-align:left;
+  transition:all var(--transition);border-left:2px solid transparent;
+}
+.sidebar-module-link:hover{color:var(--text-primary);border-left-color:var(--accent)}
+.sidebar-module-link .mod-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--text-muted);flex-shrink:0;
+  transition:background var(--transition);
+}
+.sidebar-module-link.completed .mod-dot{background:var(--success)}
+.sidebar-controls{
+  padding:1rem 1.5rem;
+  border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:0.5rem;
+  position:sticky;bottom:0;
+  background:var(--bg-sidebar);
+}
+.control-btn{
+  padding:0.5rem 0.75rem;border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text-secondary);
+  font:500 0.78rem var(--font-body);
+  cursor:pointer;transition:all var(--transition);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.control-btn:hover{border-color:var(--accent);color:var(--accent)}
+.control-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ═══════════ MOBILE SIDEBAR TOGGLE ═══════════ */
+.menu-toggle{
+  display:none;position:fixed;top:1rem;left:1rem;z-index:200;
+  width:42px;height:42px;border-radius:10px;
+  background:var(--bg-card);border:1px solid var(--border);
+  cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  box-shadow:var(--shadow);
+}
+.menu-toggle span{width:20px;height:2px;background:var(--text-primary);border-radius:1px;transition:all var(--transition)}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:90;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 250ms ease}
+.sidebar-overlay.open{opacity:1;visibility:visible}
+
+/* ═══════════ MAIN CONTENT ═══════════ */
+.main{margin-left:var(--sidebar-w);flex:1;min-width:0}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  background:var(--hero-gradient);
+  padding:5rem 3rem 4rem;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:-50%;right:-20%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.4rem 1rem;border-radius:20px;
+  background:var(--accent-glow);border:1px solid var(--border-accent);
+  font-size:0.78rem;color:var(--accent);font-weight:500;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font:800 clamp(2rem,5vw,3.2rem)/1.15 var(--font-display);
+  margin-bottom:1rem;
+  max-width:700px;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero p{color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:2rem}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font:700 1.8rem var(--font-display);color:var(--accent)}
+.hero-stat-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em}
+.overall-progress{margin-top:2.5rem;max-width:500px}
+.overall-progress-label{font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.5rem;display:flex;justify-content:space-between}
+
+/* ═══════════ PROGRESS BAR ═══════════ */
+.progress-bar{
+  height:8px;background:var(--progress-bg);border-radius:4px;overflow:hidden;
+  position:relative;
+}
+.progress-bar-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-hover));
+  transition:width 0.6s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.progress-bar-fill::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15));
+}
+
+/* ═══════════ COURSE CONTENT ═══════════ */
+.course-content{padding:2rem 3rem 4rem;max-width:900px;margin:0 auto}
+
+/* ═══════════ UNIT ═══════════ */
+.unit,.module,.skip-guide{scroll-margin-top:80px}
+.unit{
+  margin-bottom:3rem;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--unit-gradient);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:box-shadow var(--transition);
+}
+.unit:hover{box-shadow:var(--shadow-lg)}
+.unit-header{
+  padding:1.75rem 2rem;cursor:pointer;
+  display:flex;align-items:center;gap:1.25rem;
+  transition:background var(--transition);
+  user-select:none;
+}
+.unit-header:hover{background:var(--accent-glow)}
+.unit-number{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font:700 1.1rem var(--font-display);color:#fff;flex-shrink:0;
+}
+.unit-1 .unit-number{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.unit-2 .unit-number{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.unit-3 .unit-number{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.unit-4 .unit-number{background:linear-gradient(135deg,#10b981,#059669)}
+.unit-5 .unit-number{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.unit-info{flex:1;min-width:0}
+.unit-title{font:700 1.25rem var(--font-display);margin-bottom:0.25rem}
+.unit-subtitle{font-size:0.85rem;color:var(--text-secondary)}
+.unit-meta{display:flex;align-items:center;gap:1.5rem;flex-shrink:0}
+.unit-meta-item{font-size:0.75rem;color:var(--text-muted);display:flex;align-items:center;gap:0.35rem}
+.unit-progress-mini{width:60px}
+.unit-progress-mini .progress-bar{height:4px}
+.unit-chevron{
+  width:24px;height:24px;color:var(--text-muted);transition:transform var(--transition);flex-shrink:0;
+}
+.unit.open .unit-chevron{transform:rotate(180deg)}
+.unit-body{max-height:0;overflow:hidden;transition:max-height 0.5s ease}
+.unit.open .unit-body{max-height:none}
+.unit-body-inner{padding:0 2rem 2rem}
+
+/* ═══════════ MODULE ═══════════ */
+.module{
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:1rem;
+  background:var(--bg-card);
+  transition:all var(--transition);
+  overflow:hidden;
+}
+.module:hover{border-color:var(--border-accent)}
+.module-header{
+  padding:1.25rem 1.5rem;cursor:pointer;
+  display:flex;align-items:center;gap:1rem;
+}
+.module-check{
+  width:22px;height:22px;border-radius:6px;
+  border:2px solid var(--text-muted);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;cursor:pointer;
+  transition:all var(--transition);
+  background:var(--check-bg);
+}
+.module-check.checked{background:var(--success);border-color:var(--success)}
+.module-check.checked::after{content:"✓";color:#fff;font-size:0.75rem;font-weight:700}
+.module-title{font:600 0.95rem var(--font-body);flex:1}
+.module-chevron{
+  width:18px;height:18px;color:var(--text-muted);
+  transition:transform var(--transition);flex-shrink:0;
+}
+.module.open .module-chevron{transform:rotate(180deg)}
+.module-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.module.open .module-body{max-height:none}
+.module-body-inner{padding:0 1.5rem 1.5rem}
+
+/* ═══════════ MODULE CONTENT SECTIONS ═══════════ */
+.mod-section{margin-bottom:1.25rem}
+.mod-section:last-child{margin-bottom:0}
+.mod-section-title{
+  font:600 0.78rem var(--font-body);
+  text-transform:uppercase;letter-spacing:0.08em;
+  color:var(--accent);margin-bottom:0.6rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.mod-objective{
+  font-size:0.95rem;color:var(--text-secondary);
+  padding:0.75rem 1rem;border-radius:8px;
+  background:var(--accent-glow);
+  border-left:3px solid var(--accent);
+  margin-bottom:1.25rem;
+}
+.mod-bridge{
+  font-size:0.85rem;color:var(--accent-secondary);
+  padding:0.6rem 1rem;border-radius:8px;
+  background:rgba(245,158,11,0.08);
+  border-left:3px solid var(--accent-secondary);
+  margin-bottom:1.25rem;
+}
+.mod-bridge strong{color:var(--accent-secondary)}
+.mod-list{list-style:none;padding:0}
+.mod-list li{
+  padding:0.3rem 0;padding-left:1.25rem;
+  font-size:0.88rem;color:var(--text-secondary);
+  position:relative;
+}
+.mod-list li::before{
+  content:"›";position:absolute;left:0;color:var(--accent);font-weight:700;
+}
+.mod-list code{font-size:0.82rem}
+.checklist{list-style:none;padding:0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:0.6rem;
+  padding:0.35rem 0;font-size:0.85rem;color:var(--text-secondary);
+}
+.checklist-box{
+  width:16px;height:16px;border-radius:4px;
+  border:1.5px solid var(--text-muted);
+  flex-shrink:0;cursor:pointer;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);background:var(--check-bg);
+}
+.checklist-box.checked{background:var(--success);border-color:var(--success)}
+.checklist-box.checked::after{content:"✓";color:#fff;font-size:0.6rem;font-weight:700}
+.mod-tryit,.mod-buildit{
+  padding:1rem;border-radius:8px;
+  background:var(--bg-secondary);
+  border:1px solid var(--border);
+}
+.mod-tryit p,.mod-buildit p{font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.5rem}
+.mod-link{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  font-size:0.82rem;font-weight:500;
+  margin-top:0.25rem;
+}
+
+/* ═══════════ MARK COMPLETE BUTTON ═══════════ */
+.mark-complete-btn{
+  margin-top:1rem;
+  padding:0.55rem 1.25rem;border-radius:8px;
+  background:var(--bg-secondary);border:1px solid var(--border);
+  color:var(--text-secondary);font:500 0.82rem var(--font-body);
+  cursor:pointer;transition:all var(--transition);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.mark-complete-btn:hover{border-color:var(--success);color:var(--success)}
+.mark-complete-btn.completed{background:var(--success);color:#fff;border-color:var(--success)}
+
+/* ═══════════ PROJECTS GALLERY ═══════════ */
+.projects-section{padding:3rem;max-width:900px;margin:0 auto}
+.projects-section h2{font:800 2rem var(--font-display);margin-bottom:0.5rem}
+.projects-section>p{color:var(--text-secondary);margin-bottom:2rem}
+.project-card{
+  border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem;margin-bottom:1rem;
+  background:var(--bg-card);
+  transition:all var(--transition);
+}
+.project-card:hover{border-color:var(--border-accent);box-shadow:var(--shadow)}
+.project-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem}
+.project-card h3{font:700 1.1rem var(--font-display)}
+.project-level{
+  font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:0.05em;font-weight:600;
+}
+.level-beginner{background:rgba(16,185,129,0.15);color:var(--success)}
+.level-intermediate{background:rgba(245,158,11,0.15);color:var(--accent-secondary)}
+.level-advanced{background:rgba(239,68,68,0.15);color:#ef4444}
+.project-card p{font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.75rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.project-tag{
+  font:500 0.7rem var(--font-mono);
+  padding:0.2rem 0.5rem;border-radius:4px;
+  background:var(--bg-secondary);border:1px solid var(--border);
+  color:var(--text-muted);
+}
+
+/* ═══════════ STUDY MODE ═══════════ */
+body.study-mode .unit:not(.study-focus){display:none}
+body.study-mode .hero{display:none}
+body.study-mode .projects-section{display:none}
+body.study-mode .sidebar-nav .sidebar-unit:not(.study-focus-nav){opacity:0.3}
+
+/* ═══════════ SKIP GUIDE ═══════════ */
+.skip-guide{padding:3rem;max-width:900px;margin:0 auto}
+.skip-guide h2{font:800 2rem var(--font-display);margin-bottom:0.5rem}
+.skip-guide>p{color:var(--text-secondary);margin-bottom:2rem;font-size:1.05rem}
+.skip-guide h3{font:700 1.2rem var(--font-display);margin:2rem 0 0.75rem;color:var(--accent)}
+.skip-matrix{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:0.82rem}
+.skip-matrix th{text-align:left;padding:0.6rem 0.75rem;border-bottom:2px solid var(--border);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;font-size:0.72rem}
+.skip-matrix td{padding:0.6rem 0.75rem;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+.skip-matrix tr:hover td{background:var(--accent-glow)}
+.badge-known,.badge-bridge,.badge-new{display:inline-block;padding:0.15rem 0.5rem;border-radius:4px;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em}
+.badge-known{background:rgba(16,185,129,0.15);color:var(--success)}
+.badge-bridge{background:rgba(245,158,11,0.15);color:var(--accent-secondary)}
+.badge-new{background:rgba(239,68,68,0.15);color:#ef4444}
+.path-card{border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0;background:var(--bg-card)}
+.path-card h4{font:700 1rem var(--font-display);margin-bottom:0.5rem}
+.path-card .path-time{font:700 1.5rem var(--font-display);color:var(--accent)}
+.schedule-grid{display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1rem;font-size:0.88rem;margin:1rem 0}
+.schedule-day{font-weight:600;color:var(--text-primary)}
+.schedule-task{color:var(--text-secondary)}
+.mod-time-badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;padding:0.35rem 0.75rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:6px;flex-wrap:wrap}
+.mod-category{font-weight:600;text-transform:uppercase;letter-spacing:0.03em}
+.mod-category.known{color:var(--success)}
+.mod-category.bridge{color:var(--accent-secondary)}
+.mod-category.new{color:#ef4444}
+.build-app-task{padding:1.25rem;border-radius:8px;background:linear-gradient(135deg,rgba(6,182,212,0.08),rgba(245,158,11,0.08));border:1px solid var(--border-accent);margin-top:1rem}
+.build-app-task h4{font:700 0.95rem var(--font-display);color:var(--accent);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.build-app-task p,.build-app-task li{font-size:0.88rem;color:var(--text-secondary);line-height:1.7}
+
+/* ═══════════ BACK TO TOP ═══════════ */
+.back-to-top{
+  position:fixed;bottom:2rem;right:2rem;z-index:150;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  font-size:1.2rem;cursor:pointer;
+  box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;
+  transition:opacity 250ms ease,visibility 250ms ease,background 250ms ease;
+}
+.back-to-top.visible{opacity:1;visibility:visible}
+.back-to-top:hover{background:var(--accent-hover)}
+@media(max-width:1024px){.back-to-top{display:none}}
+
+/* ═══════════ MOBILE BOTTOM NAV ═══════════ */
+.mobile-bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+  height:60px;background:var(--bg-sidebar);border-top:1px solid var(--border);
+  justify-content:space-around;align-items:center;
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -2px 12px rgba(0,0,0,0.2);
+}
+.bottom-nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;color:var(--text-secondary);
+  font:500 0.65rem var(--font-body);cursor:pointer;
+  padding:6px 12px;min-height:44px;justify-content:center;
+  transition:color var(--transition);
+}
+.bottom-nav-btn:hover,.bottom-nav-btn:active{color:var(--accent)}
+.bottom-nav-icon{font-size:1.2rem;line-height:1}
+.bottom-nav-label{font-size:0.65rem}
+
+/* ═══════════ TABLE SCROLL WRAPPER ═══════════ */
+.table-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 2rem}
+
+/* ═══════════ TOUCH TARGETS ═══════════ */
+@media(max-width:640px){
+  .module-check{width:32px;height:32px;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
+  .checklist-box{width:24px;height:24px;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
+  .control-btn{min-height:44px;padding:0.65rem 1rem}
+  .sidebar-module-link{min-height:44px;padding:0.5rem 1rem}
+  .sidebar-unit-btn{min-height:44px;padding:0.75rem 1.5rem}
+  .mark-complete-btn{min-height:44px}
+  .menu-toggle{width:44px;height:44px}
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1024px){
+  .sidebar{transform:translateX(-100%);width:min(var(--sidebar-w),calc(100vw - 60px))}
+  .sidebar.open{transform:translateX(0)}
+  /* overlay handled by opacity/visibility transition globally */
+  .menu-toggle{display:flex}
+  .main{margin-left:0}
+  .hero{padding:4rem 2rem 3rem}
+  .course-content{padding:2rem}
+  .projects-section{padding:2rem}
+  .skip-guide{padding:2rem}
+  .unit-header{padding:1.25rem 1.25rem}
+  .unit-body-inner{padding:0 1.25rem 1.25rem}
+  .hero h1{font-size:1.75rem}
+  .hero h2,.skip-guide h2,.projects-section h2{font-size:1.35rem}
+  .hero h3,.skip-guide h3{font-size:1.15rem}
+  .mobile-bottom-nav{display:flex}
+  body{padding-bottom:60px}
+  .module-header{padding:1.1rem 1.25rem}
+  .module-body-inner{padding:0 1.25rem 1.25rem}
+}
+@media(max-width:640px){
+  .hero h1{font-size:1.5rem}
+  .hero h2,.skip-guide h2,.projects-section h2{font-size:1.25rem}
+  .hero h3,.skip-guide h3{font-size:1.1rem}
+  .unit-title{font-size:1.1rem}
+  pre code{font-size:0.82rem}
+  .hero-stats{gap:1rem}
+  .hero-stat-num{font-size:1.3rem}
+  .schedule-grid{grid-template-columns:1fr;gap:0.25rem}
+  .schedule-day{color:var(--accent);margin-top:0.5rem}
+  .module-header{padding:1rem}
+  .module-body-inner{padding:0 1rem 1rem}
+  .module-header .module-title{font-size:0.88rem}
+  .hero{padding:3rem 1rem 2rem}
+  .course-content{padding:1rem}
+  .skip-guide{padding:1.5rem}
+  .projects-section{padding:1.5rem}
+  .unit-meta{display:none}
+}
+</style>
+</head>
+<body>
+<!-- ═══════════ MOBILE MENU TOGGLE ═══════════ -->
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">W</div>
+    <div class="sidebar-title">Web Dev Mastery</div>
+  </div>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Overall Progress</span>
+      <span id="sidebar-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-bar-fill" id="sidebar-bar" style="width:0%"></div></div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <!-- populated by JS -->
+  </nav>
+  <div class="sidebar-controls">
+    <button class="control-btn" id="theme-toggle" onclick="toggleTheme()">
+      <span id="theme-icon">☀️</span> Light Mode
+    </button>
+    <button class="control-btn" id="study-toggle" onclick="toggleStudyMode()">
+      📖 Study Mode
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-badge">🎯 For Android developers learning web</div>
+  <h1>Master Modern <span class="accent">Web Development</span></h1>
+  <p>A fast-track curriculum for Android developers. You already know components, state, types, and async. This teaches you only what's different — and you build one real app the whole way through.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Units</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">24</div><div class="hero-stat-label">Modules</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">1</div><div class="hero-stat-label">Real App</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">~45</div><div class="hero-stat-label">Hours</div></div>
+  </div>
+  <div class="overall-progress">
+    <div class="overall-progress-label">
+      <span>Course Progress</span>
+      <span id="hero-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-bar-fill" id="hero-bar" style="width:0%"></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ COURSE CONTENT ═══════════ -->
+<div class="course-content" id="course-content">
+
+<!-- ═══════════ YOUR SHORTCUT MAP ═══════════ -->
+<section class="skip-guide" id="shortcut-map">
+  <h2>Your Shortcut Map — Read This First</h2>
+  <p>You're an Android developer. You already know components, state, types, generics, async, navigation, and reactive data. This map shows you what to read, what to skim, and what to skip entirely.</p>
+
+  <h3>1. Skip Matrix</h3>
+  <div class="table-scroll-wrap">
+  <table class="skip-matrix">
+    <thead>
+      <tr><th>Module</th><th>Category</th><th>Time</th><th>Can skip if…</th><th>Risk if skipped</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1.1 Semantic HTML</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You've built web pages with proper semantic tags before</td><td>Accessibility and SEO gaps in your app</td></tr>
+      <tr><td>1.2 Forms &amp; Accessibility</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You know HTML form validation &amp; label/for pairing</td><td>Your Bento Notes forms will be inaccessible</td></tr>
+      <tr><td>1.3 Box Model &amp; Layout</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You know CSS specificity, box-sizing, and margin collapse</td><td>Layout bugs you can't debug</td></tr>
+      <tr><td>1.4 Flexbox &amp; Grid</td><td><span class="badge-known">KNOWN</span></td><td>~5 min</td><td>You've used Row/Column/LazyGrid — just skim the syntax</td><td>Low — same mental model as Compose</td></tr>
+      <tr><td>1.5 Responsive Design</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You've written mobile-first media queries before</td><td>Your app won't work on all screen sizes</td></tr>
+      <tr><td>2.1 TypeScript Fundamentals</td><td><span class="badge-known">KNOWN</span></td><td>~5 min</td><td>You know Kotlin types — just learn structural vs nominal</td><td>Low — syntax is nearly identical</td></tr>
+      <tr><td>2.2 Generics &amp; Utility Types</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You know TS Partial, Pick, Omit already</td><td>Confused by React prop patterns</td></tr>
+      <tr><td>2.3 React Components &amp; JSX</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You've written React components with typed props</td><td>JSX gotchas will slow you down</td></tr>
+      <tr><td>2.4 State &amp; Events</td><td><span class="badge-known">KNOWN</span></td><td>~5 min</td><td>You understand mutableStateOf and state hoisting</td><td>Low — same pattern as Compose</td></tr>
+      <tr><td>2.5 Effects &amp; Custom Hooks</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You know useEffect dependency arrays and cleanup</td><td>Memory leaks and infinite re-renders</td></tr>
+      <tr><td>2.6 Advanced State</td><td><span class="badge-bridge">BRIDGE</span></td><td>~15 min</td><td>You've used useReducer, useContext, and React Query</td><td>Prop drilling and bad data fetching</td></tr>
+      <tr><td>3.1 TailwindCSS</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You've styled with Tailwind utility classes</td><td>Slower styling in later modules</td></tr>
+      <tr><td>3.2 Responsive Tailwind</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You know md:/lg:/dark: prefixes</td><td>Missing responsive + dark mode</td></tr>
+      <tr><td>3.3 Next.js Routing</td><td><span class="badge-bridge">BRIDGE</span></td><td>~15 min</td><td>You've built a Next.js App Router project before</td><td>Can't set up the Bento Notes app</td></tr>
+      <tr><td>3.4 Server vs Client Components</td><td><span class="badge-new">NEW</span></td><td>~30 min</td><td>CANNOT SKIP — no Android equivalent, blocks everything</td><td>Fundamentally broken architecture</td></tr>
+      <tr><td>3.5 Data Fetching &amp; Loading</td><td><span class="badge-bridge">BRIDGE</span></td><td>~15 min</td><td>You know Server Actions &amp; Suspense boundaries</td><td>No loading/error states in your app</td></tr>
+      <tr><td>4.1 Supabase &amp; DB</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You've set up Supabase and queried with the JS client</td><td>Can't connect your app to data</td></tr>
+      <tr><td>4.2 Authentication</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You've implemented Supabase Auth or Firebase Auth on web</td><td>No login for your app</td></tr>
+      <tr><td>4.3 Row Level Security</td><td><span class="badge-bridge">BRIDGE</span></td><td>~12 min</td><td>You've written RLS policies or Firebase Security Rules</td><td>Anyone can read/write anyone's data</td></tr>
+      <tr><td>4.4 Storage &amp; Real-Time</td><td><span class="badge-bridge">BRIDGE</span></td><td>~10 min</td><td>You've used Supabase Storage and Realtime</td><td>No file uploads or live updates</td></tr>
+      <tr><td>4.5 Full Integration</td><td><span class="badge-new">NEW</span></td><td>~30 min</td><td>CANNOT SKIP — wiring SSR + auth + Supabase is new</td><td>App won't work in production</td></tr>
+      <tr><td>5.1 Portfolio Site</td><td><span class="badge-new">NEW</span></td><td>~25 min</td><td>You have a polished web portfolio already</td><td>No way to showcase your work</td></tr>
+      <tr><td>5.2 Deployment &amp; SEO</td><td><span class="badge-new">NEW</span></td><td>~30 min</td><td>CANNOT SKIP — web deploy ≠ Play Store</td><td>App exists but nobody can find it</td></tr>
+      <tr><td>5.3 What's Next</td><td><span class="badge-known">KNOWN</span></td><td>~3 min</td><td>Skim it — it's a reading list</td><td>None</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2. The 20-Hour Path — Ship It Fast</h3>
+  <div class="path-card">
+    <h4>Minimum viable curriculum — for the extremely time-constrained</h4>
+    <div class="path-time">~20 hours → deployed Bento Notes App</div>
+    <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.75rem 0;">Read only NEW and critical BRIDGE modules. Skim KNOWN modules for syntax only. Skip all generic exercises — do only the BUILD YOUR APP tasks.</p>
+    <ul class="mod-list">
+      <li><strong>Week 1–2:</strong> 1.1 skim, 1.3 skim, 1.4 syntax-only → Build app shell HTML</li>
+      <li><strong>Week 2–3:</strong> 2.1 syntax-only, 2.3 bridge, 2.4 syntax-only, 2.5 bridge → Build note components</li>
+      <li><strong>Week 3–4:</strong> 3.1 bridge, 3.3 bridge, 3.4 FULL, 3.5 bridge → Set up Next.js + routing</li>
+      <li><strong>Week 4–5:</strong> 4.1–4.3 bridge, 4.5 FULL → Wire Supabase backend</li>
+      <li><strong>Week 5:</strong> 5.2 FULL → Deploy to Vercel</li>
+    </ul>
+  </div>
+
+  <h3>3. The 40-Hour Path — Solid Foundations</h3>
+  <div class="path-card">
+    <h4>Full curriculum with KNOWN sections skimmed</h4>
+    <div class="path-time">~40 hours → well-rounded web developer</div>
+    <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.75rem 0;">Read every BRIDGE module at full depth. Read every NEW module with exercises. Skim KNOWN modules for syntax. Do all BUILD YOUR APP tasks.</p>
+    <ul class="mod-list">
+      <li><strong>Weeks 1–2:</strong> All of Unit 1 (BRIDGE depth) → App shell with design system</li>
+      <li><strong>Weeks 3–4:</strong> All of Unit 2 (mix of skim + bridge) → Note CRUD components</li>
+      <li><strong>Weeks 5–6:</strong> All of Unit 3 (bridge + NEW deep) → Next.js app structure</li>
+      <li><strong>Weeks 7–8:</strong> All of Unit 4 (bridge + NEW deep) → Full Supabase backend</li>
+      <li><strong>Weeks 9–10:</strong> Unit 5 (NEW deep) → Portfolio + deployment</li>
+    </ul>
+  </div>
+
+  <h3>4. Weekly Schedule Template</h3>
+  <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1rem;">For someone with a full-time Android job and college classes:</p>
+  <div class="schedule-grid">
+    <span class="schedule-day">Monday</span><span class="schedule-task">45 min — Read one module (BRIDGE or NEW only)</span>
+    <span class="schedule-day">Tuesday</span><span class="schedule-task">45 min — Implement the BUILD YOUR APP task from Monday's module</span>
+    <span class="schedule-day">Wednesday</span><span class="schedule-task">Rest or review — reread gotchas if stuck</span>
+    <span class="schedule-day">Thursday</span><span class="schedule-task">45 min — Read next module</span>
+    <span class="schedule-day">Friday</span><span class="schedule-task">45 min — Implement the BUILD YOUR APP task</span>
+    <span class="schedule-day">Weekend</span><span class="schedule-task">1–2 hrs (optional) — Tackle stuck points, refactor, review the week</span>
+  </div>
+  <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem;">At this pace: 20-hour path = ~5 weeks. 40-hour path = ~10 weeks. Both end with the Bento Notes App deployed and in your portfolio.</p>
+</section>
+
+<!-- ████████ UNIT 1 ████████ -->
+<div class="unit unit-1" data-unit="1">
+  <div class="unit-header" onclick="toggleUnit(1)">
+    <div class="unit-number">1</div>
+    <div class="unit-info">
+      <div class="unit-title">Web Foundations</div>
+      <div class="unit-subtitle">HTML5 &amp; CSS3 — Structure, Style, and Responsive Design</div>
+    </div>
+    <div class="unit-meta">
+      <div class="unit-meta-item">📚 5 modules</div>
+      <div class="unit-meta-item">⏱ 8–12 hrs</div>
+      <div class="unit-progress-mini">
+        <div class="progress-bar"><div class="progress-bar-fill unit-bar" data-unit="1" style="width:0%"></div></div>
+      </div>
+    </div>
+    <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <!-- Module 1.1 -->
+    <div class="module" data-module="1.1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="1.1" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">1.1 — Semantic HTML: Structure with Meaning</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Semantic HTML tags = Compose's <code>Scaffold</code> slot system. <code>&lt;header&gt;</code> = <code>topBar</code>, <code>&lt;nav&gt;</code> = navigation drawer/<code>bottomBar</code>, <code>&lt;main&gt;</code> = <code>content</code> lambda, <code>&lt;footer&gt;</code> = bottom section. <strong>Key difference:</strong> In Compose, accessibility is opt-in via <code>contentDescription</code>. In HTML, accessibility is the <em>default</em> — you get it free by choosing the right tag. You have to actively break it by using <code>&lt;div&gt;</code>s for everything.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What's Different From Compose</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">You know declarative UI. What you don't know yet: <strong>HTML tags carry semantic meaning</strong> that the browser, screen readers, and search engines use. Seven landmark tags define page structure:</p>
+<pre><code class="language-html">&lt;body&gt;
+  &lt;header&gt;         &lt;!-- topBar: logo, site name --&gt;
+    &lt;nav&gt;           &lt;!-- bottomBar/drawer: navigation links --&gt;
+      &lt;ul&gt;&lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;            &lt;!-- content lambda: ONE per page --&gt;
+    &lt;section&gt;       &lt;!-- thematic group WITH a heading --&gt;
+      &lt;h2&gt;Notes&lt;/h2&gt;
+      &lt;article&gt;     &lt;!-- self-contained: could stand alone --&gt;
+        &lt;h3&gt;My Note&lt;/h3&gt;
+        &lt;p&gt;Note content...&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+    &lt;aside&gt;         &lt;!-- secondary content: sidebar --&gt;
+      &lt;h2&gt;Tags&lt;/h2&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 Gil Campos&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>Heading hierarchy:</strong> One <code>&lt;h1&gt;</code> per page, never skip levels (h1→h2→h3, not h1→h4). <strong>Images:</strong> Every <code>&lt;img&gt;</code> needs <code>alt</code> text. <strong>Lists:</strong> <code>&lt;ul&gt;</code> for unordered, <code>&lt;ol&gt;</code> for ordered. <strong>The document skeleton</strong> every page needs:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Bento Notes&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- landmarks go here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Forgetting the viewport meta tag</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Without <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>, mobile browsers assume 980px width and shrink your page. Every page needs it.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 <code>&lt;section&gt;</code> without a heading</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">A <code>&lt;section&gt;</code> without a heading is just a fancy <code>&lt;div&gt;</code>. Use <code>&lt;div&gt;</code> for layout-only grouping, <code>&lt;section&gt;</code> for thematic grouping with a heading.</p>
+          </div>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 1.1 Task</h4>
+          <p><strong>Create the Bento Notes App shell in HTML</strong></p>
+          <ul class="mod-list">
+            <li>Create <code>index.html</code> with the full document skeleton above</li>
+            <li>Add a <code>&lt;header&gt;</code> with "Bento Notes" as <code>&lt;h1&gt;</code> and a <code>&lt;nav&gt;</code> with links: All Notes, Favorites, Tags</li>
+            <li>Add <code>&lt;main&gt;</code> with a <code>&lt;section&gt;</code> for the note grid (empty) and an <code>&lt;aside&gt;</code> for the tag sidebar</li>
+            <li>Add a <code>&lt;footer&gt;</code> with your name and GitHub link</li>
+            <li>Validate at <a href="https://validator.w3.org" target="_blank">validator.w3.org</a> — zero errors</li>
+          </ul>
+          <p><strong>Result:</strong> Unstyled but perfectly structured. Screen reader navigable by landmarks. <strong>Time: ~20 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="1.1.a" onclick="toggleCheck(this)"></div>I can build a page using semantic elements instead of <code>&lt;div&gt;</code>s</li>
+            <li><div class="checklist-box" data-id="1.1.b" onclick="toggleCheck(this)"></div>I know the difference between <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;div&gt;</code></li>
+            <li><div class="checklist-box" data-id="1.1.c" onclick="toggleCheck(this)"></div>My heading hierarchy never skips levels</li>
+            <li><div class="checklist-box" data-id="1.1.d" onclick="toggleCheck(this)"></div>Every image has descriptive alt text</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" target="_blank">📄 MDN: Structuring Content with HTML →</a>
+        <button class="mark-complete-btn" data-id="1.1" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 1.2 -->
+    <div class="module" data-module="1.2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="1.2" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">1.2 — Forms & Accessibility</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> HTML <code>&lt;label for="email"&gt;</code> = <code>contentDescription</code> on a <code>TextField</code>. <code>&lt;input type="email"&gt;</code> = <code>KeyboardOptions(keyboardType = KeyboardType.Email)</code>. The <code>required</code> attribute = <code>isError = value.isEmpty()</code>, except the browser handles the error message. <strong>Key difference:</strong> In Compose, validation is custom code. In HTML, the browser has a built-in validation engine — required, min/max, pattern regex, email format — before your JavaScript ever runs.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What's Different From Compose</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">HTML forms have <strong>built-in validation and accessibility</strong> that Compose doesn't. The key rules: every input MUST have a <code>&lt;label&gt;</code> with matching <code>for</code>/<code>id</code>. The browser validates on submit — no JS needed. Keyboard navigation (Tab/Shift-Tab/Enter/Space) works automatically if you use native elements.</p>
+<pre><code class="language-html">&lt;form action="/signup" method="POST"&gt;
+  &lt;div&gt;
+    &lt;label for="user-email"&gt;Email Address&lt;/label&gt;
+    &lt;input type="email" id="user-email" name="email"
+           required placeholder="you@example.com"&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label for="user-password"&gt;Password&lt;/label&gt;
+    &lt;input type="password" id="user-password" name="password"
+           required minlength="8"
+           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+           title="8+ chars, upper, lower, and a number"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit"&gt;Create Account&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>Input types do the work:</strong> <code>type="email"</code> shows email keyboard + validates format. <code>type="password"</code> masks characters. <code>type="date"</code> shows native date picker. <code>type="number"</code> accepts min/max/step. <strong>Validation attributes:</strong> <code>required</code>, <code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code>, <code>pattern</code> (regex).</p>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>ARIA — last resort only.</strong> If a native HTML element does the job, use it. A <code>&lt;button&gt;</code> is always better than <code>&lt;div role="button"&gt;</code>. Use <code>aria-label</code> for icon buttons with no text, <code>aria-describedby</code> for extra hints.</p>
+<pre><code class="language-css">/* Focus ring for keyboard users only — never remove outline entirely */
+input:focus-visible, button:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}</code></pre>
+        </div>
+
+        <!-- GOTCHAS -->
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Placeholder is NOT a label</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Placeholders disappear when typing. Screen readers may skip them. Always use a visible <code>&lt;label&gt;</code>.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Missing <code>name</code> attribute</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Without <code>name</code>, the field's value is silently dropped on submit. In Next.js Server Actions, you access data with <code>formData.get('name-value')</code>.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Using <code>&lt;div&gt;</code> instead of <code>&lt;button&gt;</code></p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">A <code>&lt;div onclick&gt;</code> isn't focusable, isn't announced as a button, doesn't respond to Enter/Space. Always use native <code>&lt;button&gt;</code>.</p>
+          </div>
+        </div>
+
+        <!-- BUILD YOUR APP -->
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 1.2 Task</h4>
+          <p><strong>Add the "New Note" form to Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Add a form inside <code>&lt;main&gt;</code> with: title input (<code>required</code>, <code>minlength="1"</code>), note body <code>&lt;textarea&gt;</code> (<code>required</code>, <code>rows="4"</code>), color select dropdown (yellow/blue/green/pink/purple), and a submit button</li>
+            <li>Every input has a <code>&lt;label&gt;</code> with matching <code>for</code>/<code>id</code></li>
+            <li>Test: navigate the entire form with Tab/Shift-Tab — every field reachable, submittable without mouse</li>
+          </ul>
+          <p><strong>Result:</strong> A working form that validates on submit. <strong>Time: ~15 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="1.2.a" onclick="toggleCheck(this)"></div>Every input has a <code>&lt;label&gt;</code> with matching for/id</li>
+            <li><div class="checklist-box" data-id="1.2.b" onclick="toggleCheck(this)"></div>I use input types to get free validation and correct mobile keyboards</li>
+            <li><div class="checklist-box" data-id="1.2.c" onclick="toggleCheck(this)"></div>My form is fully navigable with keyboard only</li>
+            <li><div class="checklist-box" data-id="1.2.d" onclick="toggleCheck(this)"></div>I never remove focus outlines — I style them</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank">📄 MDN: Web Forms →</a>
+        <button class="mark-complete-btn" data-id="1.2" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 1.3 -->
+    <div class="module" data-module="1.3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="1.3" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">1.3 — The Box Model & Layout Fundamentals</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> CSS box model = Compose's <code>Modifier</code> chain. <code>padding</code> = <code>Modifier.padding()</code>, <code>border</code> = <code>Modifier.border()</code>, <code>width/height</code> = <code>Modifier.size()</code>. <strong>Key difference:</strong> In Compose, modifier order matters (padding before border ≠ border before padding). In CSS, properties are independent — padding always goes inside border. Also: CSS has specificity and cascade rules for resolving conflicting styles — nothing like this in Compose.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What's Different From Compose</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Three things will trip you up: <strong>box-sizing</strong>, <strong>margin collapse</strong>, and <strong>specificity</strong>.</p>
+
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>1. Box-sizing:</strong> By default, <code>width: 300px</code> means the content is 300px — padding and border are added on top. Fix this in every project:</p>
+<pre><code class="language-css">/* First line of every CSS file — always */
+*, *::before, *::after { box-sizing: border-box; }
+
+.note-card {
+  width: 300px;        /* total width including padding + border */
+  padding: 1.5rem;     /* inside the 300px */
+  border: 1px solid #e2e8f0;
+  margin: 1rem;        /* outside — pushes other elements away */
+  border-radius: 12px;
+}</code></pre>
+
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>2. CSS Selectors &amp; Specificity:</strong> Styles target elements via selectors. When rules conflict, specificity wins — not source order. Use classes for styling, never IDs.</p>
+<pre><code class="language-css">p { color: gray; }                 /* element (0,0,1) — lowest */
+.card { background: white; }       /* class (0,1,0) — use these */
+#title { font-size: 2rem; }        /* ID (1,0,0) — avoid for styling */
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }</code></pre>
+
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>3. Units:</strong> Use <code>rem</code> for fonts/spacing (scales with user preferences), <code>px</code> only for borders/shadows. <code>1rem</code> = 16px default. <strong>Display:</strong> <code>block</code> = full width, stacks vertically. <code>inline</code> = flows with text, ignores width/height. <code>inline-block</code> = inline but accepts width/height.</p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Margin collapse</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Adjacent vertical margins merge into the larger one (20px + 30px = 30px, not 50px). Fix: use padding instead, or use Flexbox/Grid which disables collapse.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Using px for font sizes</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;"><code>font-size: 14px</code> won't scale when users increase browser font size. Use <code>0.875rem</code> instead.</p>
+          </div>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 1.3 Task</h4>
+          <p><strong>Style the Bento Notes app shell</strong></p>
+          <ul class="mod-list">
+            <li>Create <code>styles.css</code>, link it from your HTML. First line: <code>*, *::before, *::after { box-sizing: border-box; }</code></li>
+            <li>Set base typography: <code>font-family: "Inter", system-ui, sans-serif</code>, <code>font-size: 1rem</code>, <code>line-height: 1.7</code></li>
+            <li>Style header with background color, padding. Center main content with <code>max-width: 900px; margin: 0 auto</code></li>
+            <li>Style the form inputs: consistent padding, border, border-radius, focus state with colored outline</li>
+            <li>All spacing in <code>rem</code>, colors in HSL format</li>
+          </ul>
+          <p><strong>Result:</strong> Clean, readable app with intentional spacing and typography. <strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="1.3.a" onclick="toggleCheck(this)"></div>I always set <code>box-sizing: border-box</code> globally</li>
+            <li><div class="checklist-box" data-id="1.3.b" onclick="toggleCheck(this)"></div>I use <code>rem</code> for fonts/spacing, <code>px</code> only for borders</li>
+            <li><div class="checklist-box" data-id="1.3.c" onclick="toggleCheck(this)"></div>I can debug layout issues using DevTools' box model diagram</li>
+            <li><div class="checklist-box" data-id="1.3.d" onclick="toggleCheck(this)"></div>I style with class selectors, never IDs or <code>!important</code></li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank">📄 MDN: The Box Model →</a>
+        <button class="mark-complete-btn" data-id="1.3" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 1.4 -->
+    <div class="module" data-module="1.4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="1.4" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">1.4 — Flexbox & Grid: Modern Layouts</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~5 min · <span class="mod-category known">KNOWN ✓</span></div>
+
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">You already know this. Flexbox = <code>Row</code>/<code>Column</code>. Grid = <code>LazyVerticalGrid</code>. <code>justify-content</code> = <code>horizontalArrangement</code>, <code>align-items</code> = <code>verticalAlignment</code>, <code>gap</code> = <code>Arrangement.spacedBy()</code>. The only difference: <code>display: flex</code> and <code>display: grid</code> go on the parent container, not as wrapper composables.</p>
+
+<pre><code class="language-css">/* Flexbox — like Row/Column */
+.nav-bar {
+  display: flex;          /* Row {} */
+  justify-content: space-between;  /* horizontalArrangement */
+  align-items: center;    /* verticalAlignment */
+  gap: 1rem;              /* Arrangement.spacedBy(16.dp) */
+}
+.sidebar-layout {
+  display: flex;
+  flex-direction: column; /* Column {} */
+}
+
+/* Grid — like LazyVerticalGrid */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+/* That one line creates a responsive grid that auto-wraps —
+   no media queries needed */</code></pre>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 1.4 Task</h4>
+          <p><strong>Build the Bento Notes grid layout</strong></p>
+          <ul class="mod-list">
+            <li>Make the app layout a flex container: sidebar on the left, main content on the right</li>
+            <li>Make the note grid use CSS Grid: <code>grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))</code></li>
+            <li>Add 6 placeholder note cards (just styled divs with a title and color bar)</li>
+            <li>Add the nav bar as a flex row with <code>justify-content: space-between</code></li>
+          </ul>
+          <p><strong>Result:</strong> A responsive card grid that auto-wraps without media queries. <strong>Time: ~20 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="1.4.a" onclick="toggleCheck(this)"></div>I can create flex and grid layouts from memory</li>
+            <li><div class="checklist-box" data-id="1.4.b" onclick="toggleCheck(this)"></div>I know when to use Flexbox (1D) vs Grid (2D)</li>
+            <li><div class="checklist-box" data-id="1.4.c" onclick="toggleCheck(this)"></div>I use <code>gap</code> instead of margin hacks for spacing</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">📄 CSS-Tricks: Complete Guide to Flexbox →</a>
+        <button class="mark-complete-btn" data-id="1.4" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 1.5 -->
+    <div class="module" data-module="1.5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="1.5" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">1.5 — Responsive Design & CSS Variables</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Media queries = <code>WindowSizeClass</code> checks. CSS variables = <code>MaterialTheme</code> color tokens. Dark mode via class toggle = <code>isSystemInDarkTheme()</code>. <strong>Key difference:</strong> Web is mobile-first — you write phone styles as the default, then add complexity at larger breakpoints with <code>@media (min-width: ...)</code>. Android is the opposite: you design for phone then adapt up.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What's Different From Android</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>Mobile-first media queries:</strong> Start with phone layout (unprefixed), add tablet/desktop with <code>min-width</code>:</p>
+<pre><code class="language-css">.note-grid {
+  grid-template-columns: 1fr;      /* phone: single column */
+}
+@media (min-width: 768px) {
+  .note-grid { grid-template-columns: repeat(2, 1fr); }  /* tablet */
+}
+@media (min-width: 1024px) {
+  .note-grid { grid-template-columns: repeat(3, 1fr); }  /* desktop */
+}</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>CSS Variables (design tokens):</strong> Define on <code>:root</code>, override for dark mode:</p>
+<pre><code class="language-css">:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-accent: #0891b2;
+  --space-md: 1rem;
+  --radius: 8px;
+}
+html.dark {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-accent: #06b6d4;
+}
+.card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  transition: background 0.3s ease;
+}</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;"><strong>Fluid typography:</strong> <code>font-size: clamp(1.75rem, 4vw, 3rem)</code> scales smoothly between min/max — no breakpoints needed for text sizing.</p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Flash of wrong theme on load</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Put theme-restore script in <code>&lt;head&gt;</code> before CSS loads, not in a deferred script. Otherwise page flashes default theme first.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Using <code>100vh</code> on mobile</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;"><code>100vh</code> includes space behind the URL bar on mobile, causing overflow. Use <code>100dvh</code> instead.</p>
+          </div>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 1.5 Task</h4>
+          <p><strong>Make Bento Notes responsive with a design system</strong></p>
+          <ul class="mod-list">
+            <li>Define all colors, spacing, fonts as CSS variables on <code>:root</code></li>
+            <li>Add dark mode: override variables under <code>html.dark</code>, add a toggle button with JS that persists to <code>localStorage</code></li>
+            <li>Make the note grid responsive: 1 col on phone, 2 on tablet, 3 on desktop</li>
+            <li>Hide the sidebar on mobile, show a hamburger toggle</li>
+            <li>Use <code>clamp()</code> for the page heading</li>
+          </ul>
+          <p><strong>Result:</strong> Bento Notes works on every screen size with light/dark mode. <strong>Time: ~30 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="1.5.a" onclick="toggleCheck(this)"></div>I write mobile-first styles and add <code>min-width</code> media queries for larger screens</li>
+            <li><div class="checklist-box" data-id="1.5.b" onclick="toggleCheck(this)"></div>All colors and spacing are CSS variables — no hardcoded values</li>
+            <li><div class="checklist-box" data-id="1.5.c" onclick="toggleCheck(this)"></div>Dark mode works via variable override, persisted to localStorage</li>
+            <li><div class="checklist-box" data-id="1.5.d" onclick="toggleCheck(this)"></div>I use <code>clamp()</code> for fluid typography</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank">📄 MDN: Responsive Design →</a>
+        <button class="mark-complete-btn" data-id="1.5" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+<!-- END UNIT 1 -->
+
+<!-- ████████ UNIT 2 ████████ -->
+<div class="unit unit-2" data-unit="2">
+  <div class="unit-header" onclick="toggleUnit(2)">
+    <div class="unit-number">2</div>
+    <div class="unit-info">
+      <div class="unit-title">TypeScript & React Essentials</div>
+      <div class="unit-subtitle">Type-safe components, state management, and data fetching</div>
+    </div>
+    <div class="unit-meta">
+      <div class="unit-meta-item">📚 6 modules</div>
+      <div class="unit-meta-item">⏱ 10–15 hrs</div>
+      <div class="unit-progress-mini">
+        <div class="progress-bar"><div class="progress-bar-fill unit-bar" data-unit="2" style="width:0%"></div></div>
+      </div>
+    </div>
+    <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <!-- Module 2.1 -->
+    <div class="module" data-module="2.1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.1" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.1 — TypeScript Fundamentals: Types You Already Know</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+
+        <div class="mod-time-badge">⏱ ~5 min · <span class="mod-category known">KNOWN ✓</span></div>
+
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">You already know this. TypeScript ≈ Kotlin with structural typing. <code>interface User { name: string }</code> = <code>data class User(val name: String)</code>. <code>type Status = "loading" | "success" | "error"</code> = <code>sealed class Status</code>. <code>user?.address?.city</code> = identical syntax. <code>readonly</code> = <code>val</code>. <code>email?: string</code> = <code>val email: String? = null</code>. <strong>One key difference:</strong> TypeScript uses structural typing — if the shape matches, the types are compatible, even with different names. Kotlin is nominal.</p>
+
+<pre><code class="language-typescript">// Kotlin → TypeScript mental map
+interface Note {
+  readonly id: string;        // val id: String
+  title: string;              // var title: String
+  color?: string;             // val color: String? = null
+  createdAt: Date;
+}
+
+// Union types = sealed classes
+type NoteColor = "yellow" | "blue" | "green" | "pink" | "purple";
+type ApiResult =
+  | { status: "loading" }
+  | { status: "success"; data: Note[] }
+  | { status: "error"; message: string };
+
+// TS has ONE number type (no Int/Double/Float)
+// null AND undefined exist (check both with == null)
+// Always enable strict: true in tsconfig.json</code></pre>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.1 Task</h4>
+          <p><strong>Define the Bento Notes data model</strong></p>
+          <ul class="mod-list">
+            <li>Create <code>types/note.ts</code> with: <code>Note</code> interface (id, title, body, color: NoteColor, pinned, createdAt, updatedAt)</li>
+            <li>Create <code>NoteColor</code> union type, <code>SortOrder</code> type, <code>NoteFilter</code> type</li>
+            <li>Create <code>CreateNoteInput = Omit&lt;Note, "id" | "createdAt" | "updatedAt"&gt;</code></li>
+            <li>Compile with <code>strict: true</code> — zero errors</li>
+          </ul>
+          <p><strong>Time: ~15 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.1.a" onclick="toggleCheck(this)"></div>I can define interfaces and union types from memory</li>
+            <li><div class="checklist-box" data-id="2.1.b" onclick="toggleCheck(this)"></div>I understand structural vs nominal typing</li>
+            <li><div class="checklist-box" data-id="2.1.c" onclick="toggleCheck(this)"></div>I use <code>unknown</code> instead of <code>any</code></li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" target="_blank">📄 TypeScript: Everyday Types →</a>
+        <button class="mark-complete-btn" data-id="2.1" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 2.2 -->
+    <div class="module" data-module="2.2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.2" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.2 — Generics, Narrowing & Utility Types</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Generics <code>&lt;T&gt;</code> = identical to Kotlin. Constraints <code>&lt;T extends HasId&gt;</code> = <code>&lt;T : HasId&gt;</code>. Type narrowing = smart casts after <code>is</code> checks. <strong>Key differences:</strong> (1) Utility types (Partial, Pick, Omit) have no Kotlin equivalent — they transform types at compile time. (2) Kotlin <code>when(sealed)</code> forces exhaustive handling; TS <code>switch</code> doesn't — add a <code>default: never</code> pattern.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What's New: Utility Types</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Generics and narrowing work like Kotlin. The new concept is <strong>utility types</strong> — used everywhere in React props:</p>
+<pre><code class="language-typescript">// Utility types — no Kotlin equivalent
+type NoteUpdate = Partial&lt;Note&gt;;          // all fields optional
+type NotePreview = Pick&lt;Note, "id" | "title" | "color"&gt;;  // subset
+type CreateNote = Omit&lt;Note, "id" | "createdAt"&gt;;  // exclude fields
+type NotesByColor = Record&lt;NoteColor, Note[]&gt;;     // typed object
+
+// Type narrowing — like Kotlin smart casts
+function render(result: ApiResult) {
+  switch (result.status) {
+    case "loading": return "Loading...";
+    case "success": return result.data;   // TS knows data exists
+    case "error":   return result.message; // TS knows message exists
+  }
+}</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.2 Task</h4>
+          <p><strong>Add utility types to the Bento Notes data layer</strong></p>
+          <ul class="mod-list">
+            <li>Create <code>UpdateNoteInput = Partial&lt;Omit&lt;Note, "id" | "createdAt"&gt;&gt;</code></li>
+            <li>Create a generic <code>ApiResponse&lt;T&gt; = { data: T; error: string | null }</code></li>
+            <li>Write typed <code>filterNotes</code> and <code>sortNotes</code> functions</li>
+          </ul>
+          <p><strong>Time: ~15 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.2.a" onclick="toggleCheck(this)"></div>I can use Partial, Pick, Omit, and Record from memory</li>
+            <li><div class="checklist-box" data-id="2.2.b" onclick="toggleCheck(this)"></div>I use discriminated unions with switch for exhaustive handling</li>
+            <li><div class="checklist-box" data-id="2.2.c" onclick="toggleCheck(this)"></div>I write generic functions with constraints</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://www.typescriptlang.org/docs/handbook/2/generics.html" target="_blank">📄 TypeScript: Generics →</a>
+        <button class="mark-complete-btn" data-id="2.2" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 2.3 -->
+    <div class="module" data-module="2.3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.3" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.3 — React Components & JSX</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> <code>function Card({ title }: Props)</code> = <code>@Composable fun Card(title: String)</code>. JSX <code>&lt;Card title="hello" /&gt;</code> = <code>Card(title = "hello")</code>. Props down, events up — identical to Compose. <strong>Key differences:</strong> (1) JSX uses <code>className</code> not <code>class</code>. (2) Every list needs a unique <code>key</code> prop. (3) Conditional rendering uses <code>{condition && &lt;Thing /&gt;}</code> or ternary, not <code>if</code> statements.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 JSX Syntax You Need to Learn</div>
+<pre><code class="language-typescript">interface NoteCardProps {
+  note: Note;
+  onPin: (id: string) =&gt; void;
+}
+
+function NoteCard({ note, onPin }: NoteCardProps) {
+  return (
+    &lt;article className="note-card"&gt;  {/* className, not class */}
+      &lt;h3&gt;{note.title}&lt;/h3&gt;          {/* expressions in {} */}
+      {note.pinned && &lt;span&gt;📌&lt;/span&gt;}  {/* conditional render */}
+      &lt;p&gt;{note.body}&lt;/p&gt;
+      &lt;button onClick={() =&gt; onPin(note.id)}&gt;Pin&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+// Rendering a list — key is required
+function NoteList({ notes }: { notes: Note[] }) {
+  return (
+    &lt;div className="note-grid"&gt;
+      {notes.map(note =&gt; (
+        &lt;NoteCard key={note.id} note={note} onPin={handlePin} /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.3 Task</h4>
+          <p><strong>Build Bento Notes React components</strong></p>
+          <ul class="mod-list">
+            <li>Create a React + TypeScript project: <code>npm create vite@latest bento-notes -- --template react-ts</code></li>
+            <li>Build <code>NoteCard</code> component with typed props (uses Note interface from 2.1)</li>
+            <li>Build <code>NoteGrid</code> that renders a list of notes with proper keys</li>
+            <li>Build <code>ColorBadge</code> component — conditional styling based on note color</li>
+            <li>Render 5 hardcoded notes to verify everything works</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.3.a" onclick="toggleCheck(this)"></div>Every component has a typed props interface</li>
+            <li><div class="checklist-box" data-id="2.3.b" onclick="toggleCheck(this)"></div>I use <code>key</code> correctly in every list</li>
+            <li><div class="checklist-box" data-id="2.3.c" onclick="toggleCheck(this)"></div>I render conditionally with <code>&&</code> and ternary operators</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://react.dev/learn" target="_blank">📄 React: Quick Start →</a>
+        <button class="mark-complete-btn" data-id="2.3" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 2.4 -->
+    <div class="module" data-module="2.4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.4" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.4 — State & Events: useState and Lifting State</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~5 min · <span class="mod-category known">KNOWN ✓</span></div>
+
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">You already know this. <code>const [count, setCount] = useState(0)</code> = <code>var count by remember { mutableStateOf(0) }</code>. State is immutable within a render — setting triggers a new render. Lifting state up = Compose's state hoisting pattern. The only new syntax is the destructured tuple return.</p>
+
+<pre><code class="language-typescript">// useState = remember { mutableStateOf() }
+const [notes, setNotes] = useState&lt;Note[]&gt;([]);
+const [filter, setFilter] = useState&lt;NoteFilter&gt;("all");
+
+// Never mutate — always create new arrays/objects
+setNotes([...notes, newNote]);                    // add
+setNotes(notes.filter(n => n.id !== id));          // delete
+setNotes(notes.map(n => n.id === id ? {...n, pinned: !n.pinned} : n)); // update
+
+// Functional update when depending on previous state
+setNotes(prev => [...prev, newNote]);</code></pre>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.4 Task</h4>
+          <p><strong>Make Bento Notes interactive</strong></p>
+          <ul class="mod-list">
+            <li>Add state for notes array and active filter</li>
+            <li>Implement: add note (from form), delete note, toggle pin</li>
+            <li>Add filter buttons (All / Pinned / by Color) that filter the displayed notes</li>
+            <li>Show note count: "X notes" updates live</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.4.a" onclick="toggleCheck(this)"></div>I never mutate state — always create new objects/arrays</li>
+            <li><div class="checklist-box" data-id="2.4.b" onclick="toggleCheck(this)"></div>I know when to lift state up vs keep it local</li>
+            <li><div class="checklist-box" data-id="2.4.c" onclick="toggleCheck(this)"></div>I use functional updates when state depends on previous state</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://react.dev/learn/thinking-in-react" target="_blank">📄 React: Thinking in React →</a>
+        <button class="mark-complete-btn" data-id="2.4" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 2.5 -->
+    <div class="module" data-module="2.5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.5" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.5 — Effects, Refs & Custom Hooks</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> <code>useEffect</code> = <code>LaunchedEffect</code> (runs on mount/dep change). Cleanup return = <code>DisposableEffect</code>'s <code>onDispose</code>. <code>useRef</code> = <code>remember { mutableStateOf() }</code> that doesn't trigger recomposition. Custom hooks = extracted composable logic. <strong>Key trap:</strong> The dependency array. Miss a dep → stale data. Extra dep → infinite loop. React's linter catches most of these.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What Will Trip You Up</div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>You might not need useEffect.</strong> Don't use it for: transforming data (use useMemo), handling events (use event handlers), or resetting state (use key prop). Use it ONLY for syncing with external systems (API calls, subscriptions, DOM manipulation).</p>
+<pre><code class="language-typescript">// useEffect with cleanup — like DisposableEffect
+useEffect(() => {
+  const handler = (e: KeyboardEvent) => {
+    if (e.key === "Escape") setIsOpen(false);
+  };
+  window.addEventListener("keydown", handler);
+  return () => window.removeEventListener("keydown", handler); // cleanup!
+}, []); // empty deps = run once on mount
+
+// useRef — persists across renders WITHOUT re-rendering
+const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+const focusInput = () => inputRef.current?.focus();
+
+// Custom hook — extract reusable logic
+function useLocalStorage&lt;T&gt;(key: string, initial: T) {
+  const [value, setValue] = useState&lt;T&gt;(() => {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : initial;
+  });
+  useEffect(() => {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+  return [value, setValue] as const;
+}</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.5 Task</h4>
+          <p><strong>Add persistence and keyboard shortcuts to Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Create <code>useLocalStorage</code> hook — persist notes to localStorage</li>
+            <li>Add keyboard shortcut: Escape closes the new-note form, Ctrl+N opens it (useEffect + cleanup)</li>
+            <li>Auto-focus the title input when the form opens (useRef)</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.5.a" onclick="toggleCheck(this)"></div>I can list 3 things useEffect should NOT be used for</li>
+            <li><div class="checklist-box" data-id="2.5.b" onclick="toggleCheck(this)"></div>I always clean up subscriptions and timers</li>
+            <li><div class="checklist-box" data-id="2.5.c" onclick="toggleCheck(this)"></div>I've built a custom hook that composes other hooks</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://react.dev/learn/you-might-not-need-an-effect" target="_blank">📄 React: You Might Not Need an Effect →</a>
+        <button class="mark-complete-btn" data-id="2.5" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 2.6 -->
+    <div class="module" data-module="2.6">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="2.6" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">2.6 — Advanced State: useReducer, useContext & React Query</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~15 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> <code>useReducer</code> = ViewModel with <code>when</code> block handling sealed class actions. <code>useContext</code> = <code>CompositionLocalProvider</code>. React Query = Repository + ViewModel for server data — caching, loading/error states, refetch built in. <strong>Key difference:</strong> React Query replaces the entire "fetch in useEffect → manage loading state → cache manually" pattern. Never fetch data in useEffect — use React Query.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Three Patterns to Learn</div>
+<pre><code class="language-typescript">// 1. useReducer — like ViewModel + sealed class actions
+type NoteAction =
+  | { type: "add"; note: Note }
+  | { type: "delete"; id: string }
+  | { type: "toggle_pin"; id: string };
+
+function noteReducer(state: Note[], action: NoteAction): Note[] {
+  switch (action.type) {
+    case "add": return [...state, action.note];
+    case "delete": return state.filter(n => n.id !== action.id);
+    case "toggle_pin": return state.map(n =>
+      n.id === action.id ? {...n, pinned: !n.pinned} : n);
+  }
+}
+const [notes, dispatch] = useReducer(noteReducer, []);
+
+// 2. useContext — like CompositionLocalProvider
+const ThemeContext = createContext&lt;"light" | "dark"&gt;("light");
+// In parent: &lt;ThemeContext.Provider value={theme}&gt;
+// In child:  const theme = useContext(ThemeContext);
+
+// 3. React Query — replaces fetch-in-useEffect
+const { data: notes, isLoading, error } = useQuery({
+  queryKey: ["notes"],
+  queryFn: () => fetchNotes(),
+});</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 2.6 Task</h4>
+          <p><strong>Upgrade Bento Notes state management</strong></p>
+          <ul class="mod-list">
+            <li>Replace <code>useState</code> for notes with <code>useReducer</code> + typed actions</li>
+            <li>Add <code>ThemeContext</code> with provider at root and dark mode toggle</li>
+            <li>Install React Query — prepare for when notes come from Supabase (Module 4)</li>
+          </ul>
+          <p><strong>Time: ~30 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="2.6.a" onclick="toggleCheck(this)"></div>I use useReducer when state transitions are complex</li>
+            <li><div class="checklist-box" data-id="2.6.b" onclick="toggleCheck(this)"></div>I use useContext for cross-cutting concerns only (theme, auth)</li>
+            <li><div class="checklist-box" data-id="2.6.c" onclick="toggleCheck(this)"></div>I never fetch data in useEffect — I use React Query</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://react.dev/learn/managing-state" target="_blank">📄 React: Managing State →</a>
+        <button class="mark-complete-btn" data-id="2.6" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+<!-- END UNIT 2 -->
+
+<!-- ████████ UNIT 3 ████████ -->
+<div class="unit unit-3" data-unit="3">
+  <div class="unit-header" onclick="toggleUnit(3)">
+    <div class="unit-number">3</div>
+    <div class="unit-info">
+      <div class="unit-title">Modern Styling & Next.js</div>
+      <div class="unit-subtitle">TailwindCSS utility-first styling and full-stack framework with Next.js App Router</div>
+    </div>
+    <div class="unit-meta">
+      <div class="unit-meta-item">📚 5 modules</div>
+      <div class="unit-meta-item">⏱ 10–14 hrs</div>
+      <div class="unit-progress-mini">
+        <div class="progress-bar"><div class="progress-bar-fill unit-bar" data-unit="3" style="width:0%"></div></div>
+      </div>
+    </div>
+    <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <!-- Module 3.1 -->
+    <div class="module" data-module="3.1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="3.1" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">3.1 — TailwindCSS: Utility-First Styling</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Tailwind utilities = Compose <code>Modifier</code> chain. <code>class="p-4 rounded-lg bg-gray-900"</code> = <code>Modifier.padding(16.dp).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)</code>. Styling lives with the component, not in a separate file. <strong>Key trap:</strong> Dynamic classes like <code>text-${color}-500</code> won't work — Tailwind scans source files at build time. Use complete class strings.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Tailwind Vocabulary to Memorize</div>
+<pre><code class="language-html">&lt;!-- A Bento Notes card in Tailwind --&gt;
+&lt;article className="p-6 bg-white dark:bg-gray-800 rounded-xl
+  border border-gray-200 dark:border-gray-700
+  shadow-sm hover:shadow-md transition-shadow"&gt;
+  &lt;h3 className="text-lg font-semibold text-gray-900 dark:text-white"&gt;
+    {note.title}
+  &lt;/h3&gt;
+  &lt;p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed"&gt;
+    {note.body}
+  &lt;/p&gt;
+  &lt;div className="mt-4 flex items-center justify-between"&gt;
+    &lt;span className="text-xs text-gray-400"&gt;{note.createdAt}&lt;/span&gt;
+    &lt;button className="text-sm font-medium text-cyan-600
+      hover:text-cyan-500 focus:outline-none focus:ring-2
+      focus:ring-cyan-500 focus:ring-offset-2 rounded"&gt;
+      Pin
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;"><strong>Must-know patterns:</strong> Spacing: <code>p-4</code>=1rem, <code>m-2</code>=0.5rem. Colors: <code>text-blue-500</code>, <code>bg-gray-100</code> (50-950 shades). Layout: <code>flex items-center gap-4</code>, <code>grid grid-cols-3</code>. States: <code>hover:</code>, <code>focus:</code>, <code>dark:</code>. <strong>Install Tailwind CSS IntelliSense VS Code extension</strong> — non-negotiable.</p>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 3.1 Task</h4>
+          <p><strong>Restyle Bento Notes with Tailwind</strong></p>
+          <ul class="mod-list">
+            <li>Install Tailwind in your project: follow <a href="https://tailwindcss.com/docs/installation/using-vite" target="_blank">tailwindcss.com/docs</a></li>
+            <li>Delete your CSS file — restyle every component with Tailwind classes only</li>
+            <li>Add hover/focus states to all interactive elements</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="3.1.a" onclick="toggleCheck(this)"></div>I style components without creating CSS files</li>
+            <li><div class="checklist-box" data-id="3.1.b" onclick="toggleCheck(this)"></div>I know the spacing scale (p-4 = 1rem)</li>
+            <li><div class="checklist-box" data-id="3.1.c" onclick="toggleCheck(this)"></div>I add hover/focus states naturally</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://tailwindcss.com/docs/styling-with-utility-classes" target="_blank">📄 Tailwind: Styling with Utility Classes →</a>
+        <button class="mark-complete-btn" data-id="3.1" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 3.2 -->
+    <div class="module" data-module="3.2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="3.2" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">3.2 — Responsive Design & Dark Mode with Tailwind</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> <code>md:</code> prefix = <code>WindowSizeClass.Medium</code> check. <code>dark:</code> prefix = <code>isSystemInDarkTheme()</code>. <code>@theme</code> directive = custom <code>MaterialTheme</code> colors. Same concepts, Tailwind syntax.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Responsive + Dark Mode in Tailwind</div>
+<pre><code class="language-html">&lt;!-- Responsive: mobile-first, add complexity with prefixes --&gt;
+&lt;div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"&gt;
+  {/* 1 col phone → 2 col tablet → 3 col desktop */}
+&lt;/div&gt;
+
+&lt;!-- Dark mode: prefix every color --&gt;
+&lt;div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"&gt;
+  &lt;p className="text-gray-600 dark:text-gray-400"&gt;Adapts to theme&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Sidebar: hidden on mobile, visible on desktop --&gt;
+&lt;aside className="hidden lg:block w-64 border-r"&gt;Sidebar&lt;/aside&gt;</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 3.2 Task</h4>
+          <p><strong>Make Bento Notes fully responsive with dark mode</strong></p>
+          <ul class="mod-list">
+            <li>Add <code>dark:</code> variants to every component</li>
+            <li>Make the note grid responsive: <code>grid-cols-1 sm:grid-cols-2 lg:grid-cols-3</code></li>
+            <li>Hide sidebar on mobile with <code>hidden lg:block</code>, add hamburger toggle</li>
+            <li>Add custom theme colors via Tailwind's <code>@theme</code> directive</li>
+          </ul>
+          <p><strong>Time: ~20 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="3.2.a" onclick="toggleCheck(this)"></div>I write mobile styles unprefixed and add <code>md:</code>/<code>lg:</code> for larger screens</li>
+            <li><div class="checklist-box" data-id="3.2.b" onclick="toggleCheck(this)"></div>I implement dark mode with the <code>dark:</code> prefix</li>
+            <li><div class="checklist-box" data-id="3.2.c" onclick="toggleCheck(this)"></div>I can customize Tailwind's default theme</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://tailwindcss.com/docs/responsive-design" target="_blank">📄 Tailwind: Responsive Design →</a>
+        <button class="mark-complete-btn" data-id="3.2" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 3.3 -->
+    <div class="module" data-module="3.3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="3.3" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">3.3 — Next.js: File-Based Routing & Layouts</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~15 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Next.js file routing = NavGraph route definitions, but folders instead of XML. <code>app/dashboard/page.tsx</code> = the <code>/dashboard</code> route. <code>layout.tsx</code> = Activity's persistent UI (toolbar, bottom nav) while pages swap inside it. <code>&lt;Link&gt;</code> = <code>NavController.navigate()</code>. <strong>Key difference:</strong> Convention over configuration — no router setup, no route registration. Create a folder, put a <code>page.tsx</code> in it, done.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 File-Based Routing Rules</div>
+<pre><code class="language-bash"># File structure = URL structure
+app/
+├── layout.tsx          # Root layout (html, body) — wraps ALL pages
+├── page.tsx            # / (home)
+├── notes/
+│   ├── page.tsx        # /notes (all notes)
+│   └── [id]/
+│       └── page.tsx    # /notes/abc123 (single note)
+├── favorites/
+│   └── page.tsx        # /favorites
+└── login/
+    └── page.tsx        # /login</code></pre>
+<pre><code class="language-typescript">// app/notes/[id]/page.tsx — dynamic route
+export default async function NotePage(
+  { params }: { params: Promise&lt;{ id: string }&gt; }
+) {
+  const { id } = await params;
+  // fetch note by id...
+  return &lt;article&gt;{note.title}&lt;/article&gt;;
+}
+
+// Client-side navigation — like NavController
+import Link from "next/link";
+&lt;Link href="/notes"&gt;All Notes&lt;/Link&gt;
+&lt;Link href={`/notes/${note.id}`}&gt;{note.title}&lt;/Link&gt;</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 3.3 Task</h4>
+          <p><strong>Migrate Bento Notes to Next.js</strong></p>
+          <ul class="mod-list">
+            <li>Create a Next.js project: <code>npx create-next-app@latest bento-notes --typescript --tailwind --app</code></li>
+            <li>Create routes: <code>/</code> (home/all notes), <code>/notes/[id]</code> (single note), <code>/favorites</code>, <code>/login</code></li>
+            <li>Create a root layout with nav bar and sidebar</li>
+            <li>Use <code>&lt;Link&gt;</code> for all navigation — highlight the active page</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="3.3.a" onclick="toggleCheck(this)"></div>I create routes by creating folders — no router config</li>
+            <li><div class="checklist-box" data-id="3.3.b" onclick="toggleCheck(this)"></div>I use nested layouts for shared UI like navbars</li>
+            <li><div class="checklist-box" data-id="3.3.c" onclick="toggleCheck(this)"></div>I access dynamic route params in page components</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://nextjs.org/docs/app/getting-started/layouts-and-pages" target="_blank">📄 Next.js: Layouts and Pages →</a>
+        <button class="mark-complete-btn" data-id="3.3" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 3.4 -->
+    <div class="module" data-module="3.4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="3.4" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">3.4 — Server vs Client Components</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~30 min · <span class="mod-category new">NEW 🔥</span></div>
+
+        <p style="font-size:1.05rem;color:var(--text-primary);margin-bottom:1.25rem;line-height:1.8;">This is the biggest paradigm shift in modern web development, and it has <strong>zero Android equivalent</strong>. In Android, all UI is client-side — your app downloads, runs on the device, and renders everything locally. On the web, components can now run on the <em>server</em>, produce HTML, and send it to the browser without any JavaScript. The browser shows the content instantly. Only the interactive parts (buttons, forms, state) need JavaScript on the client.</p>
+
+        <div class="mod-objective">After this module, you understand the server/client boundary — which components run where, why it matters, and how to decide.</div>
+        <div class="mod-section">
+          <div class="mod-section-title">🧠 Mental Model</div>
+          <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:0.75rem;">Think of a restaurant. The <strong>kitchen</strong> (server) prepares the food — it has access to the database (pantry), can do heavy processing (cooking), and the customer never sees how it's made. The <strong>dining room</strong> (client/browser) is where the customer interacts — they click buttons (order), see animations (presentation), and respond to events (conversation). Server Components are the kitchen work. Client Components are the dining room experience. You want as much as possible done in the kitchen so the dining room is fast and responsive.</p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Core Concepts — In Depth</div>
+
+          <h4 style="color:var(--text-primary);margin:1.25rem 0 0.5rem;font-size:0.95rem;">The Default: Server Components</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Every component in Next.js is a Server Component by default. Server Components can be <code>async</code>, can <code>await</code> data directly (no useEffect, no loading state), can access the database, and send zero JavaScript to the browser. They produce HTML on the server and stream it to the client.</p>
+<pre><code class="language-typescript">// app/notes/page.tsx — Server Component (the default!)
+// This code NEVER runs in the browser
+import { createClient } from "@/lib/supabase/server";
+
+export default async function NotesPage() {
+  const supabase = await createClient();
+  const { data: notes } = await supabase
+    .from("notes")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  return (
+    &lt;main className="p-6"&gt;
+      &lt;h1 className="text-2xl font-bold"&gt;My Notes&lt;/h1&gt;
+      &lt;div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"&gt;
+        {notes?.map(note =&gt; (
+          &lt;NoteCard key={note.id} note={note} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+  // No useState. No useEffect. No loading state.
+  // The HTML arrives fully rendered. Instant.
+}</code></pre>
+
+          <h4 style="color:var(--text-primary);margin:1.25rem 0 0.5rem;font-size:0.95rem;">When to Add <code>'use client'</code></h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Add <code>'use client'</code> at the top of a file ONLY when the component needs: <code>useState</code>, <code>useEffect</code>, event handlers (<code>onClick</code>, <code>onChange</code>), browser APIs (<code>window</code>, <code>localStorage</code>), or other hooks. Keep <code>'use client'</code> as deep in the tree as possible — wrap only the interactive part.</p>
+<pre><code class="language-typescript">// components/SearchBar.tsx — Client Component (needs interactivity)
+"use client";
+import { useState } from "react";
+
+export function SearchBar({ onSearch }: { onSearch: (q: string) => void }) {
+  const [query, setQuery] = useState("");
+  return (
+    &lt;input
+      value={query}
+      onChange={(e) =&gt; { setQuery(e.target.value); onSearch(e.target.value); }}
+      placeholder="Search notes..."
+      className="w-full p-3 rounded-lg border"
+    /&gt;
+  );
+}
+
+// app/notes/page.tsx — Server Component that USES a Client Component
+import { SearchBar } from "@/components/SearchBar";
+
+export default async function NotesPage() {
+  const notes = await fetchNotes(); // server-side data fetch
+  return (
+    &lt;main&gt;
+      &lt;SearchBar onSearch={filterClientSide} /&gt;  {/* interactive part */}
+      &lt;NoteGrid notes={notes} /&gt;                  {/* static — stays on server */}
+    &lt;/main&gt;
+  );
+}</code></pre>
+
+          <h4 style="color:var(--text-primary);margin:1.25rem 0 0.5rem;font-size:0.95rem;">The <code>'use client'</code> Boundary Rule</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><code>'use client'</code> is a <strong>boundary</strong>, not a label. Everything a Client Component imports also becomes client-side. This means: don't put <code>'use client'</code> at the top of your component tree — push it as deep as possible. If your page has one button, only that button component needs <code>'use client'</code>, not the whole page.</p>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;"><strong>The children pattern:</strong> Pass Server Components as <code>children</code> to Client Components — they stay server-rendered:</p>
+<pre><code class="language-typescript">// ClientWrapper.tsx — Client Component
+"use client";
+export function Sidebar({ children }: { children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(true);
+  return (
+    &lt;aside className={isOpen ? "w-64" : "w-0"}&gt;
+      &lt;button onClick={() =&gt; setIsOpen(!isOpen)}&gt;Toggle&lt;/button&gt;
+      {children}  {/* These children are Server Components — still server-rendered! */}
+    &lt;/aside&gt;
+  );
+}
+
+// page.tsx — Server Component
+&lt;Sidebar&gt;
+  &lt;TagList /&gt;   {/* Server Component passed as children */}
+&lt;/Sidebar&gt;</code></pre>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Putting <code>'use client'</code> too high in the tree</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">If you add <code>'use client'</code> to a layout or page component, everything it imports becomes client-side — including data-fetching components that should be on the server. Push the boundary down to the smallest interactive unit.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Props crossing server→client must be serializable</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">You cannot pass functions, class instances, or Dates as props from Server to Client Components. Only JSON-serializable data (strings, numbers, arrays, plain objects). Pass callback names or use Server Actions instead.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Fetching your own API routes from Server Components</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Never call <code>fetch('/api/notes')</code> from a Server Component — you're on the server already! Call the data function directly. API routes are for external clients only.</p>
+          </div>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 3.4 Task</h4>
+          <p><strong>Refactor Bento Notes for the server/client boundary</strong></p>
+          <ul class="mod-list">
+            <li>Make the notes page a Server Component — <code>await</code> data directly (use hardcoded array for now)</li>
+            <li>Extract <code>SearchBar</code> and <code>NewNoteForm</code> into Client Components (they need state/events)</li>
+            <li>Keep <code>NoteCard</code> and <code>NoteGrid</code> as Server Components — they just display data</li>
+            <li>Use the children pattern: wrap the tag sidebar in a collapsible Client Component, but keep the tag list itself as a Server Component</li>
+            <li>Verify: run your app and check the network tab — interactive components load JS, static ones don't</li>
+          </ul>
+          <p><strong>Time: ~35 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="3.4.a" onclick="toggleCheck(this)"></div>I only add <code>'use client'</code> when a component truly needs interactivity</li>
+            <li><div class="checklist-box" data-id="3.4.b" onclick="toggleCheck(this)"></div>I fetch data in Server Components, not with useEffect</li>
+            <li><div class="checklist-box" data-id="3.4.c" onclick="toggleCheck(this)"></div>I use the children pattern to keep Server Components server-rendered inside Client wrappers</li>
+            <li><div class="checklist-box" data-id="3.4.d" onclick="toggleCheck(this)"></div>I can explain the server/client boundary to another developer</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://nextjs.org/docs/app/getting-started/server-and-client-components" target="_blank">📄 Next.js: Server & Client Components →</a>
+        <button class="mark-complete-btn" data-id="3.4" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 3.5 -->
+    <div class="module" data-module="3.5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="3.5" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">3.5 — Data Fetching, Loading & Error States</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~15 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Loading/error states = sealed class pattern (Loading/Success/Error) in your ViewModel. <code>loading.tsx</code> = showing a shimmer while ViewModel emits Loading. <code>error.tsx</code> = catch block UI. Server Actions = the function your ViewModel calls to write data. <strong>Key difference:</strong> Next.js handles these states via file conventions — just create the file and the framework wires it up.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 File Convention Patterns</div>
+<pre><code class="language-typescript">// loading.tsx — automatic Suspense boundary
+// Shows while page data is being fetched
+export default function Loading() {
+  return &lt;div className="animate-pulse"&gt;Loading notes...&lt;/div&gt;;
+}
+
+// error.tsx — must be "use client"
+"use client";
+export default function Error({ error, reset }: {
+  error: Error; reset: () =&gt; void;
+}) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Something went wrong: {error.message}&lt;/p&gt;
+      &lt;button onClick={reset}&gt;Try again&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Server Action — mutation function (like ViewModel write)
+"use server";
+export async function createNote(formData: FormData) {
+  const title = formData.get("title") as string;
+  const body = formData.get("body") as string;
+  await supabase.from("notes").insert({ title, body });
+  revalidatePath("/notes"); // refresh the page data
+}
+
+// Use in a form — works even without JavaScript!
+&lt;form action={createNote}&gt;
+  &lt;input name="title" required /&gt;
+  &lt;textarea name="body" /&gt;
+  &lt;button type="submit"&gt;Create Note&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;"><strong>SEO metadata:</strong> <code>export const metadata = { title: "My Notes", description: "..." }</code> in any page/layout for automatic <code>&lt;head&gt;</code> tags.</p>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 3.5 Task</h4>
+          <p><strong>Add loading, error, and mutation handling to Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Add <code>loading.tsx</code> with skeleton UI to the notes route</li>
+            <li>Add <code>error.tsx</code> with retry button</li>
+            <li>Convert the new-note form to use a Server Action</li>
+            <li>Add metadata to every page for SEO</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="3.5.a" onclick="toggleCheck(this)"></div>Every route has a loading.tsx with skeleton UI</li>
+            <li><div class="checklist-box" data-id="3.5.b" onclick="toggleCheck(this)"></div>I use Server Actions for mutations, not API routes</li>
+            <li><div class="checklist-box" data-id="3.5.c" onclick="toggleCheck(this)"></div>I add metadata to every page for SEO</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://nextjs.org/docs/app/getting-started/fetching-data" target="_blank">📄 Next.js: Fetching Data →</a>
+        <button class="mark-complete-btn" data-id="3.5" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+<!-- END UNIT 3 -->
+
+<!-- ████████ UNIT 4 ████████ -->
+<div class="unit unit-4" data-unit="4">
+  <div class="unit-header" onclick="toggleUnit(4)">
+    <div class="unit-number">4</div>
+    <div class="unit-info">
+      <div class="unit-title">Real Apps with Supabase</div>
+      <div class="unit-subtitle">Auth, database, storage, and real-time — your entire backend</div>
+    </div>
+    <div class="unit-meta">
+      <div class="unit-meta-item">📚 5 modules</div>
+      <div class="unit-meta-item">⏱ 8–12 hrs</div>
+      <div class="unit-progress-mini">
+        <div class="progress-bar"><div class="progress-bar-fill unit-bar" data-unit="4" style="width:0%"></div></div>
+      </div>
+    </div>
+    <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <!-- Module 4.1 -->
+    <div class="module" data-module="4.1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="4.1" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">4.1 — Supabase Setup & Database Basics</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Supabase = Firebase but with PostgreSQL instead of NoSQL. <code>supabase.from('notes').select()</code> = Firestore <code>collection("notes").get()</code>. The Dashboard/Table Editor = Firebase Console. <strong>Key difference:</strong> Supabase uses a real relational database — you write SQL, define foreign keys, and get proper joins. If you've used Room, you know SQL.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Supabase Basics</div>
+<pre><code class="language-typescript">import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
+
+// CRUD operations — like Room DAO but over HTTP
+const { data: notes } = await supabase
+  .from("notes").select("*").order("created_at", { ascending: false });
+
+const { data: note } = await supabase
+  .from("notes").insert({ title: "New Note", body: "..." }).select().single();
+
+await supabase.from("notes").update({ title: "Updated" }).eq("id", noteId);
+await supabase.from("notes").delete().eq("id", noteId);</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 4.1 Task</h4>
+          <p><strong>Set up Supabase for Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Create a Supabase project at <a href="https://supabase.com" target="_blank">supabase.com</a></li>
+            <li>Create a <code>notes</code> table: id (uuid), title (text), body (text), color (text), pinned (boolean), user_id (uuid), created_at, updated_at</li>
+            <li>Install <code>@supabase/supabase-js</code> and create a client utility</li>
+            <li>Replace hardcoded notes with Supabase queries</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="4.1.a" onclick="toggleCheck(this)"></div>I can query, insert, update, and delete with the Supabase client</li>
+            <li><div class="checklist-box" data-id="4.1.b" onclick="toggleCheck(this)"></div>I store API keys in environment variables, never in code</li>
+            <li><div class="checklist-box" data-id="4.1.c" onclick="toggleCheck(this)"></div>I can design a relational table schema</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://supabase.com/docs/guides/database/overview" target="_blank">📄 Supabase: Database →</a>
+        <button class="mark-complete-btn" data-id="4.1" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 4.2 -->
+    <div class="module" data-module="4.2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="4.2" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">4.2 — Authentication: Email & OAuth</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> <code>supabase.auth.signInWithPassword()</code> = Firebase <code>signInWithEmailAndPassword()</code>. <code>onAuthStateChange()</code> = <code>addAuthStateListener()</code>. OAuth providers = same concept as Firebase Google/GitHub sign-in. <strong>Key difference:</strong> Web auth uses cookies/sessions, not tokens stored in SharedPreferences.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Auth Patterns</div>
+<pre><code class="language-typescript">// Sign up / sign in
+await supabase.auth.signUp({ email, password });
+await supabase.auth.signInWithPassword({ email, password });
+await supabase.auth.signInWithOAuth({ provider: "github" });
+await supabase.auth.signOut();
+
+// Get current user
+const { data: { user } } = await supabase.auth.getUser();
+
+// Listen for auth changes (like addAuthStateListener)
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN") redirect("/notes");
+  if (event === "SIGNED_OUT") redirect("/login");
+});</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 4.2 Task</h4>
+          <p><strong>Add authentication to Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Create login and signup pages with email/password forms</li>
+            <li>Add GitHub OAuth as an alternative sign-in method</li>
+            <li>Protect the notes pages — redirect to login if not authenticated</li>
+            <li>Show user email in the header, add a sign-out button</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="4.2.a" onclick="toggleCheck(this)"></div>Users can sign up, sign in, and sign out</li>
+            <li><div class="checklist-box" data-id="4.2.b" onclick="toggleCheck(this)"></div>Protected routes redirect unauthenticated users</li>
+            <li><div class="checklist-box" data-id="4.2.c" onclick="toggleCheck(this)"></div>OAuth sign-in works with at least one provider</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://supabase.com/docs/guides/auth" target="_blank">📄 Supabase: Auth →</a>
+        <button class="mark-complete-btn" data-id="4.2" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 4.3 -->
+    <div class="module" data-module="4.3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="4.3" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">4.3 — Row Level Security</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~12 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> RLS = Firebase Security Rules — server-enforced data access control. <code>auth.uid() = user_id</code> = Firebase's <code>request.auth.uid == resource.data.userId</code>. <strong>Key difference:</strong> RLS uses SQL policy syntax instead of Firebase's custom rule language. If you've written Firebase Security Rules, the concept is identical.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Row Level Security Policies</div>
+<pre><code class="language-sql">-- Enable RLS on the notes table (REQUIRED — without this, anyone can read everything)
+ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+
+-- Users can only see their own notes
+CREATE POLICY "Users can view own notes" ON notes
+  FOR SELECT USING (auth.uid() = user_id);
+
+-- Users can only insert notes for themselves
+CREATE POLICY "Users can create own notes" ON notes
+  FOR INSERT WITH CHECK (auth.uid() = user_id);
+
+-- Users can only update their own notes
+CREATE POLICY "Users can update own notes" ON notes
+  FOR UPDATE USING (auth.uid() = user_id);
+
+-- Users can only delete their own notes
+CREATE POLICY "Users can delete own notes" ON notes
+  FOR DELETE USING (auth.uid() = user_id);</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;"><strong>Critical:</strong> Without RLS enabled, your anon key gives everyone full read/write access to every row. Enable RLS on EVERY table, no exceptions.</p>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 4.3 Task</h4>
+          <p><strong>Secure Bento Notes data</strong></p>
+          <ul class="mod-list">
+            <li>Enable RLS on the <code>notes</code> table</li>
+            <li>Create SELECT, INSERT, UPDATE, DELETE policies scoped to <code>auth.uid() = user_id</code></li>
+            <li>Test: sign in as User A, create notes. Sign in as User B — User A's notes should be invisible</li>
+          </ul>
+          <p><strong>Time: ~15 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="4.3.a" onclick="toggleCheck(this)"></div>RLS is enabled on every table</li>
+            <li><div class="checklist-box" data-id="4.3.b" onclick="toggleCheck(this)"></div>I've tested that users can't see each other's data</li>
+            <li><div class="checklist-box" data-id="4.3.c" onclick="toggleCheck(this)"></div>Every CRUD operation has a corresponding RLS policy</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank">📄 Supabase: Row Level Security →</a>
+        <button class="mark-complete-btn" data-id="4.3" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 4.4 -->
+    <div class="module" data-module="4.4">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="4.4" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">4.4 — Storage & Real-Time Subscriptions</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~10 min · <span class="mod-category bridge">BRIDGE ⚡</span></div>
+
+        <div class="mod-bridge"><strong>Android Bridge:</strong> Supabase Storage = Firebase Cloud Storage (upload files, get URLs). Real-time subscriptions = Firestore <code>addSnapshotListener()</code>. Same patterns, Supabase API.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Storage & Real-Time</div>
+<pre><code class="language-typescript">// File upload — like Firebase Storage
+const { data } = await supabase.storage
+  .from("attachments")
+  .upload(`${userId}/${file.name}`, file);
+
+const { data: { publicUrl } } = supabase.storage
+  .from("attachments")
+  .getPublicUrl(`${userId}/${file.name}`);
+
+// Real-time subscription — like addSnapshotListener
+const channel = supabase
+  .channel("notes-changes")
+  .on("postgres_changes",
+    { event: "*", schema: "public", table: "notes",
+      filter: `user_id=eq.${userId}` },
+    (payload) => { console.log("Change:", payload); }
+  )
+  .subscribe();
+
+// Cleanup
+return () => supabase.removeChannel(channel);</code></pre>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 4.4 Task</h4>
+          <p><strong>Add file attachments and live updates to Bento Notes</strong></p>
+          <ul class="mod-list">
+            <li>Create an "attachments" storage bucket with RLS</li>
+            <li>Add image upload to notes — display attached images in note cards</li>
+            <li>Add real-time subscription so notes update live across browser tabs</li>
+          </ul>
+          <p><strong>Time: ~25 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="4.4.a" onclick="toggleCheck(this)"></div>I can upload and retrieve files from Supabase Storage</li>
+            <li><div class="checklist-box" data-id="4.4.b" onclick="toggleCheck(this)"></div>Notes update in real-time across tabs</li>
+            <li><div class="checklist-box" data-id="4.4.c" onclick="toggleCheck(this)"></div>I clean up subscriptions on unmount</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://supabase.com/docs/guides/storage" target="_blank">📄 Supabase: Storage →</a>
+        <button class="mark-complete-btn" data-id="4.4" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 4.5 -->
+    <div class="module" data-module="4.5">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="4.5" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">4.5 — Full Integration: Next.js + Supabase</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~30 min · <span class="mod-category new">NEW 🔥</span></div>
+
+        <p style="font-size:1.05rem;color:var(--text-primary);margin-bottom:1.25rem;line-height:1.8;">This module has <strong>no Android equivalent</strong>. You're wiring server-side authentication into Next.js Server Components, using Server Actions for mutations, and managing the Supabase client across the server/client boundary. This is the "full-stack" part of web development — your Android apps never had to think about which code runs where.</p>
+
+        <div class="mod-objective">After this module, your Bento Notes app is a complete full-stack application with server-side auth, database operations in Server Components, and mutations via Server Actions.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🧠 Mental Model</div>
+          <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;">Think of it as having two Supabase clients: one for the server (has access to cookies/session, can verify the user) and one for the client (runs in the browser, used for real-time subscriptions and client-side interactions). Server Components use the server client. Client Components use the browser client. They share the same database but authenticate differently.</p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Core Pattern: Server + Client Supabase</div>
+<pre><code class="language-typescript">// lib/supabase/server.ts — Server client (for Server Components & Actions)
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+export async function createClient() {
+  const cookieStore = await cookies();
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { cookies: { getAll: () => cookieStore.getAll(), setAll: (c) => c.forEach(
+      ({ name, value, options }) => cookieStore.set(name, value, options)) } }
+  );
+}
+
+// lib/supabase/client.ts — Browser client (for Client Components)
+import { createBrowserClient } from "@supabase/ssr";
+export function createClient() {
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
+}</code></pre>
+<pre><code class="language-typescript">// Server Action — creates a note with authenticated user
+"use server";
+import { createClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
+
+export async function createNote(formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error("Not authenticated");
+
+  await supabase.from("notes").insert({
+    title: formData.get("title"),
+    body: formData.get("body"),
+    color: formData.get("color"),
+    user_id: user.id,
+  });
+  revalidatePath("/notes");
+}</code></pre>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">🪲 Gotchas</div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Using the wrong Supabase client</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">Server client in a Client Component = error (no cookies access). Browser client in a Server Component = no auth context. Match the client to the component type.</p>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:1rem;">
+            <p style="font-size:0.88rem;color:var(--text-primary);font-weight:600;margin-bottom:0.4rem;">🪲 Forgetting to revalidate after mutations</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">After a Server Action inserts/updates/deletes data, call <code>revalidatePath()</code> or the page will show stale data until manual refresh.</p>
+          </div>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 4.5 Task</h4>
+          <p><strong>Wire everything together — Bento Notes goes full-stack</strong></p>
+          <ul class="mod-list">
+            <li>Create server and browser Supabase client utilities</li>
+            <li>Convert all data fetching to use server Supabase client in Server Components</li>
+            <li>Convert create/update/delete to Server Actions with <code>revalidatePath</code></li>
+            <li>Add middleware for auth — redirect unauthenticated users to login</li>
+            <li>Test the full flow: sign up → create notes → sign out → sign in as different user → verify data isolation</li>
+          </ul>
+          <p><strong>Time: ~40 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="4.5.a" onclick="toggleCheck(this)"></div>I use the server client in Server Components and browser client in Client Components</li>
+            <li><div class="checklist-box" data-id="4.5.b" onclick="toggleCheck(this)"></div>All mutations use Server Actions with revalidation</li>
+            <li><div class="checklist-box" data-id="4.5.c" onclick="toggleCheck(this)"></div>Auth middleware protects all private routes</li>
+            <li><div class="checklist-box" data-id="4.5.d" onclick="toggleCheck(this)"></div>The complete create→read→update→delete flow works with real data</li>
+          </ul>
+        </div>
+
+        <a class="mod-link" href="https://supabase.com/docs/guides/auth/server-side/nextjs" target="_blank">📄 Supabase: Next.js Server-Side Auth →</a>
+        <button class="mark-complete-btn" data-id="4.5" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+<!-- END UNIT 4 -->
+
+<!-- ████████ UNIT 5 ████████ -->
+<div class="unit unit-5" data-unit="5">
+  <div class="unit-header" onclick="toggleUnit(5)">
+    <div class="unit-number">5</div>
+    <div class="unit-info">
+      <div class="unit-title">Ship It — Portfolio</div>
+      <div class="unit-subtitle">Build your portfolio, deploy to production, and launch your web dev career</div>
+    </div>
+    <div class="unit-meta">
+      <div class="unit-meta-item">📚 3 modules</div>
+      <div class="unit-meta-item">⏱ 4–6 hrs</div>
+      <div class="unit-progress-mini">
+        <div class="progress-bar"><div class="progress-bar-fill unit-bar" data-unit="5" style="width:0%"></div></div>
+      </div>
+    </div>
+    <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <!-- Module 5.1 -->
+    <div class="module" data-module="5.1">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="5.1" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">5.1 — Building Your Portfolio Site</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~25 min · <span class="mod-category new">NEW 🔥</span></div>
+
+        <p style="font-size:1.05rem;color:var(--text-primary);margin-bottom:1.25rem;line-height:1.8;">You have a Play Store listing and a GitHub profile, but a <strong>web portfolio is a different medium</strong>. It's your 24/7 interview — recruiters, hiring managers, and collaborators will find it through Google, judge your skills in 10 seconds, and decide whether to reach out. This module teaches what makes a great developer portfolio on the web — because the web has its own conventions for showcasing work.</p>
+
+        <div class="mod-objective">After this module, you have a polished portfolio site that showcases your Bento Notes App and your Android-to-web journey.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 What a Web Portfolio Needs</div>
+          <ul class="mod-list">
+            <li><strong>Hero section:</strong> Your name, title ("Full-Stack Developer · Android & Web"), and one-line value prop</li>
+            <li><strong>Projects section:</strong> Bento Notes App as the centerpiece — live demo link, GitHub repo, tech stack tags, 2-3 sentence description of what you built and what you learned</li>
+            <li><strong>About section:</strong> Your story — Android developer learning web, college student, what drives you</li>
+            <li><strong>Skills section:</strong> Two columns — Android (Kotlin, Compose, Coroutines) and Web (TypeScript, React, Next.js, Supabase, Tailwind)</li>
+            <li><strong>Contact:</strong> Email link, GitHub, LinkedIn. Optional: contact form backed by Supabase</li>
+          </ul>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-top:0.75rem;"><strong>Design principles:</strong> Clean and minimal beats flashy. Fast load time matters (Lighthouse > 90). Mobile-responsive is mandatory. Dark mode is expected. Accessibility is non-negotiable.</p>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 5.1 Task</h4>
+          <p><strong>Build your portfolio site</strong></p>
+          <ul class="mod-list">
+            <li>Create a new Next.js project for your portfolio (separate from Bento Notes)</li>
+            <li>Build hero, projects, about, skills, and contact sections</li>
+            <li>Feature Bento Notes with a live demo link and GitHub repo</li>
+            <li>Add your Android projects too — show the cross-platform range</li>
+            <li>Make it fully responsive with dark mode</li>
+          </ul>
+          <p><strong>Time: ~60 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="5.1.a" onclick="toggleCheck(this)"></div>My portfolio has a clear hero, projects, about, and contact sections</li>
+            <li><div class="checklist-box" data-id="5.1.b" onclick="toggleCheck(this)"></div>Bento Notes has a live demo link and repo link</li>
+            <li><div class="checklist-box" data-id="5.1.c" onclick="toggleCheck(this)"></div>The site works on mobile and has dark mode</li>
+          </ul>
+        </div>
+
+        <button class="mark-complete-btn" data-id="5.1" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 5.2 -->
+    <div class="module" data-module="5.2">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="5.2" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">5.2 — Deployment & SEO</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~30 min · <span class="mod-category new">NEW 🔥</span></div>
+
+        <p style="font-size:1.05rem;color:var(--text-primary);margin-bottom:1.25rem;line-height:1.8;">Android deployment = Play Store + signing + release tracks. <strong>Web deployment is a completely different process</strong> — and in many ways, much simpler. You push to GitHub, Vercel builds and deploys automatically, and your site is live in under a minute. But there's a new concern Android developers never deal with: <strong>SEO</strong>. Your web app needs to be findable by Google, shareable on social media, and fast enough to rank well.</p>
+
+        <div class="mod-objective">After this module, your Bento Notes App and portfolio are deployed to production, discoverable by search engines, and shareable on social media with rich previews.</div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Deployment & SEO — From Scratch</div>
+
+          <h4 style="color:var(--text-primary);margin:1.25rem 0 0.5rem;font-size:0.95rem;">Deploying to Vercel</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Vercel is made by the Next.js team — deployment is zero-config:</p>
+          <ul class="mod-list">
+            <li>Push your project to GitHub</li>
+            <li>Go to <a href="https://vercel.com" target="_blank">vercel.com</a>, import your repo</li>
+            <li>Add environment variables (Supabase URL, anon key) in the Vercel dashboard</li>
+            <li>Every push to <code>main</code> auto-deploys. Every PR gets a preview URL.</li>
+          </ul>
+
+          <h4 style="color:var(--text-primary);margin:1.25rem 0 0.5rem;font-size:0.95rem;">SEO Essentials</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem;">Web crawlers (Google, Bing) read your HTML to understand what your page is about. They can't see JavaScript-rendered content as well as server-rendered HTML — this is why Server Components matter for SEO.</p>
+<pre><code class="language-typescript">// app/layout.tsx — global metadata
+export const metadata = {
+  title: { default: "Bento Notes", template: "%s | Bento Notes" },
+  description: "A beautiful note-taking app with bento grid layout",
+  openGraph: {
+    title: "Bento Notes",
+    description: "A beautiful note-taking app",
+    url: "https://bento-notes.vercel.app",
+    images: ["/og-image.png"],  // 1200x630px for social sharing
+  },
+};
+
+// app/notes/[id]/page.tsx — dynamic metadata
+export async function generateMetadata({ params }) {
+  const note = await getNote(params.id);
+  return { title: note.title, description: note.body.slice(0, 160) };
+}</code></pre>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;"><strong>Lighthouse audit:</strong> Open Chrome DevTools → Lighthouse tab → run audit. Target: Performance > 90, Accessibility > 90, SEO > 90. Fix anything flagged.</p>
+        </div>
+
+        <div class="build-app-task">
+          <h4>🏗️ BUILD YOUR APP — Module 5.2 Task</h4>
+          <p><strong>Deploy Bento Notes and your portfolio</strong></p>
+          <ul class="mod-list">
+            <li>Deploy Bento Notes to Vercel — add environment variables</li>
+            <li>Deploy your portfolio site to Vercel</li>
+            <li>Add metadata and Open Graph tags to both sites</li>
+            <li>Create an OG image (1200x630) for social sharing</li>
+            <li>Run Lighthouse audit — fix until all scores > 90</li>
+            <li>Optional: add a custom domain</li>
+          </ul>
+          <p><strong>Time: ~30 min</strong></p>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="5.2.a" onclick="toggleCheck(this)"></div>Both sites are deployed and accessible via public URLs</li>
+            <li><div class="checklist-box" data-id="5.2.b" onclick="toggleCheck(this)"></div>Every page has title and description metadata</li>
+            <li><div class="checklist-box" data-id="5.2.c" onclick="toggleCheck(this)"></div>Sharing the URL on social media shows a rich preview</li>
+            <li><div class="checklist-box" data-id="5.2.d" onclick="toggleCheck(this)"></div>Lighthouse scores are 90+ across all categories</li>
+          </ul>
+        </div>
+
+        <button class="mark-complete-btn" data-id="5.2" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+    <!-- Module 5.3 -->
+    <div class="module" data-module="5.3">
+      <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-check" data-id="5.3" onclick="event.stopPropagation();toggleCheck(this)"></div>
+        <div class="module-title">5.3 — What's Next: Continuous Learning</div>
+        <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="module-body"><div class="module-body-inner">
+        <div class="mod-time-badge">⏱ ~3 min · <span class="mod-category known">KNOWN ✓</span></div>
+
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">You know how to learn — you're a working developer and a college student simultaneously. Here's the web-specific roadmap for what to learn next:</p>
+
+        <div class="mod-section">
+          <div class="mod-section-title">📐 Your Web Dev Growth Path</div>
+          <ul class="mod-list">
+            <li><strong>Testing:</strong> Vitest + React Testing Library for unit/integration tests</li>
+            <li><strong>State management:</strong> Zustand for complex client state beyond useContext</li>
+            <li><strong>Animations:</strong> Framer Motion for page transitions and micro-interactions</li>
+            <li><strong>Forms:</strong> React Hook Form + Zod for production-grade validation</li>
+            <li><strong>Monitoring:</strong> Sentry for error tracking in production</li>
+            <li><strong>CI/CD:</strong> GitHub Actions for automated testing and deployment</li>
+            <li><strong>Your superpower:</strong> You're rare as an Android + Web developer. Lean into cross-platform skills.</li>
+          </ul>
+        </div>
+
+        <div class="mod-section">
+          <div class="mod-section-title">✅ Self-Assessment Checklist</div>
+          <ul class="checklist">
+            <li><div class="checklist-box" data-id="5.3.a" onclick="toggleCheck(this)"></div>I've picked my next learning target</li>
+            <li><div class="checklist-box" data-id="5.3.b" onclick="toggleCheck(this)"></div>I have a project idea that excites me</li>
+            <li><div class="checklist-box" data-id="5.3.c" onclick="toggleCheck(this)"></div>I feel confident calling myself a web developer</li>
+          </ul>
+        </div>
+
+        <button class="mark-complete-btn" data-id="5.3" onclick="markComplete(this)">Mark as complete</button>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+<!-- END UNIT 5 -->
+</div><!-- end course-content -->
+
+<!-- ═══════════ PROJECTS GALLERY ═══════════ -->
+<section class="projects-section" id="projects-gallery">
+  <h2>What's Next After the App</h2>
+  <p>Post-graduation projects to sharpen your skills. You've shipped the Bento Notes App — now stretch into new territory.</p>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>1. Personal Profile Page</h3>
+      <span class="project-level level-beginner">Beginner</span>
+    </div>
+    <p>A semantic, accessible single-page profile with about section, skills, contact form, and responsive design. Dark mode with CSS variables. Your first web page done right.</p>
+    <div class="project-tags">
+      <span class="project-tag">HTML5</span>
+      <span class="project-tag">CSS3</span>
+      <span class="project-tag">Responsive</span>
+      <span class="project-tag">Accessibility</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>2. Interactive Component Library</h3>
+      <span class="project-level level-beginner">Beginner+</span>
+    </div>
+    <p>Five type-safe UI components (accordion, modal, tabs, tooltip, toast) built with TypeScript and CSS. Each component has a defined interface for configuration. Your first taste of component thinking.</p>
+    <div class="project-tags">
+      <span class="project-tag">HTML5</span>
+      <span class="project-tag">CSS3</span>
+      <span class="project-tag">TypeScript</span>
+      <span class="project-tag">Interfaces</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>3. Task Tracker (Kanban Board)</h3>
+      <span class="project-level level-intermediate">Intermediate</span>
+    </div>
+    <p>A Kanban board with To Do, In Progress, and Done columns. Create, edit, delete, and move tasks. useReducer for state management, Tailwind for styling. Fully typed with TypeScript.</p>
+    <div class="project-tags">
+      <span class="project-tag">React</span>
+      <span class="project-tag">TypeScript</span>
+      <span class="project-tag">TailwindCSS</span>
+      <span class="project-tag">useReducer</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>4. Weather Dashboard</h3>
+      <span class="project-level level-intermediate">Intermediate</span>
+    </div>
+    <p>Real API data from Open-Meteo. Current conditions, 5-day forecast, location search. React Query for data fetching. Custom useWeather hook. Temperature unit toggle via useContext.</p>
+    <div class="project-tags">
+      <span class="project-tag">React</span>
+      <span class="project-tag">TypeScript</span>
+      <span class="project-tag">TailwindCSS</span>
+      <span class="project-tag">React Query</span>
+      <span class="project-tag">Custom Hooks</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>5. Developer Blog</h3>
+      <span class="project-level level-intermediate">Intermediate+</span>
+    </div>
+    <p>Multi-page blog with file-based routing, Server Components, dynamic post pages, loading skeletons, error boundaries, and SEO metadata. Your first full Next.js app, deployed to Vercel.</p>
+    <div class="project-tags">
+      <span class="project-tag">Next.js</span>
+      <span class="project-tag">React</span>
+      <span class="project-tag">TypeScript</span>
+      <span class="project-tag">TailwindCSS</span>
+      <span class="project-tag">Server Components</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>6. Real-Time Chat App</h3>
+      <span class="project-level level-advanced">Advanced</span>
+    </div>
+    <p>Multi-room chat with live message delivery, user authentication (email + GitHub OAuth), avatar uploads, typing indicators, and RLS-secured data. The full Supabase experience.</p>
+    <div class="project-tags">
+      <span class="project-tag">Next.js</span>
+      <span class="project-tag">Supabase Auth</span>
+      <span class="project-tag">Supabase Realtime</span>
+      <span class="project-tag">Supabase Storage</span>
+      <span class="project-tag">RLS</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>7. Project Management Dashboard</h3>
+      <span class="project-level level-advanced">Advanced</span>
+    </div>
+    <p>Teams, projects, and tasks with role-based access (owner, member, viewer). File attachments, task statistics dashboard, real-time updates. Complex RLS policies and relational database design.</p>
+    <div class="project-tags">
+      <span class="project-tag">Next.js</span>
+      <span class="project-tag">Supabase</span>
+      <span class="project-tag">PostgreSQL</span>
+      <span class="project-tag">RLS</span>
+      <span class="project-tag">Server Actions</span>
+      <span class="project-tag">Storage</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-card-header">
+      <h3>8. Portfolio Website (Meta-Project)</h3>
+      <span class="project-level level-advanced">Advanced</span>
+    </div>
+    <p>Your public portfolio showcasing all projects. Case studies, blog, contact form backed by Supabase, SEO-optimized, 90+ Lighthouse scores. This IS your career launchpad — deployed, polished, and maintained.</p>
+    <div class="project-tags">
+      <span class="project-tag">Next.js</span>
+      <span class="project-tag">React</span>
+      <span class="project-tag">TypeScript</span>
+      <span class="project-tag">TailwindCSS</span>
+      <span class="project-tag">Supabase</span>
+      <span class="project-tag">Vercel</span>
+      <span class="project-tag">SEO</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- end main -->
+</div><!-- end app -->
+
+<script>
+// ═══════════ STATE ═══════════
+const STATE_KEY = 'webdev-curriculum-state';
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STATE_KEY);
+    return saved ? JSON.parse(saved) : { completed: {}, checks: {}, theme: 'dark', openUnits: {}, studyMode: false, studyUnit: null };
+  } catch { return { completed: {}, checks: {}, theme: 'dark', openUnits: {}, studyMode: false, studyUnit: null }; }
+}
+function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+
+// ═══════════ THEME ═══════════
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const btn = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  if (state.theme === 'dark') { icon.textContent = '☀️'; btn.lastChild.textContent = ' Light Mode'; }
+  else { icon.textContent = '🌙'; btn.lastChild.textContent = ' Dark Mode'; }
+  // Switch highlight.js theme
+  const hlLink = document.getElementById('hljs-theme');
+  hlLink.href = state.theme === 'dark'
+    ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css'
+    : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css';
+}
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(); saveState();
+}
+
+// ═══════════ SIDEBAR ═══════════
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.querySelector('.sidebar-overlay').classList.toggle('open');
+}
+
+// ═══════════ UNITS ═══════════
+function toggleUnit(num) {
+  const el = document.querySelector(`.unit[data-unit="${num}"]`);
+  const isOpen = el.classList.toggle('open');
+  state.openUnits[num] = isOpen;
+  saveState();
+}
+
+// ═══════════ MODULES ═══════════
+function toggleModule(header) {
+  header.closest('.module').classList.toggle('open');
+}
+
+// ═══════════ CHECKS ═══════════
+function toggleCheck(el) {
+  const id = el.dataset.id;
+  state.checks[id] = !state.checks[id];
+  el.classList.toggle('checked', state.checks[id]);
+  saveState(); updateProgress();
+}
+
+// ═══════════ MARK COMPLETE ═══════════
+function markComplete(btn) {
+  const id = btn.dataset.id;
+  state.completed[id] = !state.completed[id];
+  btn.classList.toggle('completed', state.completed[id]);
+  btn.textContent = state.completed[id] ? '✓ Completed' : 'Mark as complete';
+  // Also toggle the module header check
+  const modCheck = document.querySelector(`.module-check[data-id="${id}"]`);
+  if (modCheck) { modCheck.classList.toggle('checked', state.completed[id]); }
+  saveState(); updateProgress();
+}
+
+// ═══════════ PROGRESS ═══════════
+function getAllModuleIds() {
+  return Array.from(document.querySelectorAll('.module[data-module]')).map(m => m.dataset.module);
+}
+function getUnitModuleIds(unitNum) {
+  return Array.from(document.querySelectorAll(`.unit[data-unit="${unitNum}"] .module[data-module]`)).map(m => m.dataset.module);
+}
+function updateProgress() {
+  const all = getAllModuleIds();
+  const totalComplete = all.filter(id => state.completed[id]).length;
+  const pct = all.length ? Math.round((totalComplete / all.length) * 100) : 0;
+  document.getElementById('hero-pct').textContent = pct + '%';
+  document.getElementById('hero-bar').style.width = pct + '%';
+  document.getElementById('sidebar-pct').textContent = pct + '%';
+  document.getElementById('sidebar-bar').style.width = pct + '%';
+
+  // Per-unit progress
+  for (let i = 1; i <= 5; i++) {
+    const ids = getUnitModuleIds(i);
+    const done = ids.filter(id => state.completed[id]).length;
+    const uPct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+    const bar = document.querySelector(`.unit-bar[data-unit="${i}"]`);
+    if (bar) bar.style.width = uPct + '%';
+  }
+  buildSidebarNav();
+}
+
+// ═══════════ SIDEBAR NAV ═══════════
+function buildSidebarNav() {
+  const nav = document.getElementById('sidebar-nav');
+  const units = document.querySelectorAll('.unit[data-unit]');
+  let html = '';
+  units.forEach(u => {
+    const num = u.dataset.unit;
+    const title = u.querySelector('.unit-title').textContent;
+    const modules = u.querySelectorAll('.module[data-module]');
+    const mods = Array.from(modules);
+    const done = mods.filter(m => state.completed[m.dataset.module]).length;
+    const allDone = done === mods.length && mods.length > 0;
+    const cls = allDone ? 'completed' : (done > 0 ? 'active' : '');
+    html += `<div class="sidebar-unit ${state.studyMode && state.studyUnit == num ? 'study-focus-nav' : ''}">
+      <button class="sidebar-unit-btn ${cls}" onclick="scrollToUnit(${num})">
+        <span class="unit-num">${allDone ? '✓' : num}</span>
+        <span>Unit ${num}: ${title}</span>
+      </button>
+      <div class="sidebar-modules ${state.openUnits[num] ? 'open' : ''}">`;
+    mods.forEach(m => {
+      const mid = m.dataset.module;
+      const mtitle = m.querySelector('.module-title').textContent;
+      const mDone = state.completed[mid];
+      html += `<button class="sidebar-module-link ${mDone ? 'completed' : ''}" onclick="scrollToModule('${mid}')">
+        <span class="mod-dot"></span>${mtitle}
+      </button>`;
+    });
+    html += '</div></div>';
+  });
+  nav.innerHTML = html;
+}
+
+function scrollToUnit(num) {
+  const el = document.querySelector(`.unit[data-unit="${num}"]`);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (window.innerWidth <= 900) toggleSidebar();
+}
+function scrollToModule(id) {
+  const el = document.querySelector(`.module[data-module="${id}"]`);
+  if (el) {
+    // Ensure parent unit is open
+    const unit = el.closest('.unit');
+    if (!unit.classList.contains('open')) unit.classList.add('open');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+  if (window.innerWidth <= 900) toggleSidebar();
+}
+
+// ═══════════ STUDY MODE ═══════════
+function toggleStudyMode() {
+  state.studyMode = !state.studyMode;
+  document.body.classList.toggle('study-mode', state.studyMode);
+  document.getElementById('study-toggle').classList.toggle('active', state.studyMode);
+  if (state.studyMode) {
+    // Find first incomplete unit
+    for (let i = 1; i <= 5; i++) {
+      const ids = getUnitModuleIds(i);
+      if (ids.some(id => !state.completed[id])) { state.studyUnit = i; break; }
+    }
+    if (state.studyUnit) {
+      document.querySelectorAll('.unit').forEach(u => {
+        u.classList.toggle('study-focus', u.dataset.unit == state.studyUnit);
+      });
+      const target = document.querySelector(`.unit[data-unit="${state.studyUnit}"]`);
+      if (target && !target.classList.contains('open')) target.classList.add('open');
+    }
+  } else {
+    document.querySelectorAll('.unit').forEach(u => u.classList.remove('study-focus'));
+    state.studyUnit = null;
+  }
+  saveState(); buildSidebarNav();
+}
+
+// ═══════════ INIT ═══════════
+function init() {
+  applyTheme();
+  // Restore completed states
+  document.querySelectorAll('.module-check[data-id]').forEach(el => {
+    if (state.completed[el.dataset.id]) el.classList.add('checked');
+  });
+  document.querySelectorAll('.checklist-box[data-id]').forEach(el => {
+    if (state.checks[el.dataset.id]) el.classList.add('checked');
+  });
+  document.querySelectorAll('.mark-complete-btn[data-id]').forEach(btn => {
+    if (state.completed[btn.dataset.id]) {
+      btn.classList.add('completed');
+      btn.textContent = '✓ Completed';
+    }
+  });
+  // Restore open units
+  Object.entries(state.openUnits).forEach(([num, open]) => {
+    if (open) {
+      const u = document.querySelector(`.unit[data-unit="${num}"]`);
+      if (u) u.classList.add('open');
+    }
+  });
+  // Restore study mode
+  if (state.studyMode) {
+    document.body.classList.add('study-mode');
+    document.getElementById('study-toggle').classList.add('active');
+  }
+  updateProgress();
+  hljs.highlightAll();
+}
+document.addEventListener('DOMContentLoaded', init);
+
+// Back to top button visibility
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('back-to-top');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+}, {passive: true});
+</script>
+
+<!-- ═══════════ BACK TO TOP ═══════════ -->
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- ═══════════ MOBILE BOTTOM NAV ═══════════ -->
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+  <button class="bottom-nav-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Home">
+    <span class="bottom-nav-icon">🏠</span><span class="bottom-nav-label">Home</span>
+  </button>
+  <button class="bottom-nav-btn" onclick="document.getElementById('hero-pct').scrollIntoView({behavior:'smooth'})" aria-label="Progress">
+    <span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Progress</span>
+  </button>
+  <button class="bottom-nav-btn" onclick="document.getElementById('shortcut-map').scrollIntoView({behavior:'smooth'})" aria-label="Shortcut Map">
+    <span class="bottom-nav-icon">🗺️</span><span class="bottom-nav-label">Map</span>
+  </button>
+  <button class="bottom-nav-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span class="bottom-nav-icon" id="bottom-theme-icon">☀️</span><span class="bottom-nav-label">Theme</span>
+  </button>
+</nav>
+
+</body>
+</html>
